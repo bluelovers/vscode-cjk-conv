@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.1.4](https://github.com/bluelovers/vscode-cjk-conv/compare/vscode-cjk-conv@0.1.3...vscode-cjk-conv@0.1.4) (2026-09-11)
+
+
+
+### 📚　Documentation
+
+* **readme:** 更新說明文件以反映完整功能與指令集 ([fa381db](https://github.com/bluelovers/vscode-cjk-conv/commit/fa381dbc5221dfe42a6e6d8c7684f1180937afd3))
+
+
+
 ## [0.1.3](https://github.com/bluelovers/vscode-cjk-conv/compare/vscode-cjk-conv@0.1.2...vscode-cjk-conv@0.1.3) (2026-09-11)
 
 
