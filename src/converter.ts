@@ -1,38 +1,60 @@
 /**
  * converter.ts
  *
- * 簡繁中文轉換的核心邏輯（目前為 dummy 實作）。
- * 未來可替換為 opencc、chinese-conv 等真實轉換庫。
+ * 簡繁中文轉換的核心邏輯。
+ * 使用 @lazy-cjk/zh-convert 作為轉換引擎。
+ *
+ * 安全模式 (safe)：使用保守的字元對應表，避免誤轉。
+ * 不安全模式 (unsafe)：使用更完整的字元對應表，可能產生多義字轉換。
  */
+
+import { cn2tw_min, tw2cn_min } from "@lazy-cjk/zh-convert/min";
+import { cn2tw, tw2cn } from "@lazy-cjk/zh-convert";
 
 // ── 介面 ──────────────────────────────────────────────
 
 export enum EnumConvertDirection {
-	/** 字元簡轉繁 */
-	CharS2T = "char-s2t",
-	/** 字元繁轉簡 */
-	CharT2S = "char-t2s",
+	/** 字元簡轉繁 (safe) */
+	SafeCharS2T = "safe-char-s2t",
+	/** 字元繁轉簡 (safe) */
+	SafeCharT2S = "safe-char-t2s",
+	/** 字元簡轉繁 (unsafe) — 更完整但可能誤轉 */
+	UnsafeCharS2T = "unsafe-char-s2t",
+	/** 字元繁轉簡 (unsafe) — 更完整但可能誤轉 */
+	UnsafeCharT2S = "unsafe-char-t2s",
 	/** 詞組簡轉繁 */
 	PhraseS2T = "phrase-s2t",
 	/** 詞組繁轉簡 */
 	PhraseT2S = "phrase-t2s",
 }
 
-// ── Dummy 轉換函式 ────────────────────────────────────
+// ── 轉換實作 ──────────────────────────────────────────
 
 /**
  * 將輸入文字依指定方向進行簡繁轉換。
  *
- * @param text     - 來源文字
+ * @param text      - 來源文字
  * @param direction - 轉換方向
  * @returns 轉換後的文字
  */
-export function convert(text: string, direction: EnumConvertDirection): string {
+export function convert(
+	text: string,
+	direction: EnumConvertDirection,
+): string {
 	switch (direction) {
-		case EnumConvertDirection.CharS2T:
-			return dummyS2T(text);
-		case EnumConvertDirection.CharT2S:
-			return dummyT2S(text);
+		// ── Safe 模式：使用 min 版本（保守對應表）──
+		case EnumConvertDirection.SafeCharS2T:
+			return cn2tw_min(text);
+		case EnumConvertDirection.SafeCharT2S:
+			return tw2cn_min(text);
+
+		// ── Unsafe 模式：使用完整對應表（多義字可能被轉換）──
+		case EnumConvertDirection.UnsafeCharS2T:
+			return cn2tw(text);
+		case EnumConvertDirection.UnsafeCharT2S:
+			return tw2cn(text);
+
+		// ── 詞組級：目前仍為 dummy ──
 		case EnumConvertDirection.PhraseS2T:
 			return dummyPhraseS2T(text);
 		case EnumConvertDirection.PhraseT2S:
@@ -40,23 +62,7 @@ export function convert(text: string, direction: EnumConvertDirection): string {
 	}
 }
 
-// ── Dummy 實作 ────────────────────────────────────────
-
-/**
- * 簡體 → 繁體（字元級）Dummy
- * 為了能視覺上確認轉換有生效，此 dummy 會在文字兩側加上標記。
- * 正式實作時替換為真實的字對應表或使用 opencc 即可。
- */
-function dummyS2T(text: string): string {
-	return `【繁】${text}【繁】`;
-}
-
-/**
- * 繁體 → 簡體（字元級）Dummy
- */
-function dummyT2S(text: string): string {
-	return `【简】${text}【简】`;
-}
+// ── 詞組級 Dummy 實作 ─────────────────────────────────
 
 /**
  * 簡體 → 繁體（詞組級）Dummy

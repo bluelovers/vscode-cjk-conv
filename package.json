@@ -39,12 +39,20 @@
         "icon": "$(replace)"
       },
       {
-        "command": "cjkConv.s2t",
+        "command": "cjkConv.safeS2t",
         "title": "CJK: 簡體 → 繁體"
       },
       {
-        "command": "cjkConv.t2s",
+        "command": "cjkConv.safeT2s",
         "title": "CJK: 繁體 → 簡體"
+      },
+      {
+        "command": "cjkConv.unsafeS2t",
+        "title": "CJK: 簡體 → 繁體 (unsafe)"
+      },
+      {
+        "command": "cjkConv.unsafeT2s",
+        "title": "CJK: 繁體 → 簡體 (unsafe)"
       },
       {
         "command": "cjkConv.s2tPhrase",
@@ -77,25 +85,25 @@
         "when": "editorTextFocus && editorHasSelection"
       },
       {
-        "command": "cjkConv.s2t",
+        "command": "cjkConv.safeS2t",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "cjkConv.t2s",
+        "command": "cjkConv.safeT2s",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "cjkConv.s2t",
+        "command": "cjkConv.safeS2t",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "searchInputBoxFocus"
       },
       {
-        "command": "cjkConv.t2s",
+        "command": "cjkConv.safeT2s",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "searchInputBoxFocus"
@@ -111,8 +119,13 @@
       ],
       "cjkConv.menu": [
         {
-          "submenu": "cjkConv.charConversion",
-          "group": "cjkConv.char@1",
+          "submenu": "cjkConv.safeConversion",
+          "group": "cjkConv.safe@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "submenu": "cjkConv.unsafeConversion",
+          "group": "cjkConv.unsafe@1",
           "when": "editorHasSelection"
         },
         {
@@ -126,15 +139,27 @@
           "when": "editorHasSelection"
         }
       ],
-      "cjkConv.charConversion": [
+      "cjkConv.safeConversion": [
         {
-          "command": "cjkConv.s2t",
-          "group": "cjkConv.s2t@1",
+          "command": "cjkConv.safeS2t",
+          "group": "cjkConv.safeS2t@1",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.t2s",
-          "group": "cjkConv.t2s@1",
+          "command": "cjkConv.safeT2s",
+          "group": "cjkConv.safeT2s@1",
+          "when": "editorHasSelection"
+        }
+      ],
+      "cjkConv.unsafeConversion": [
+        {
+          "command": "cjkConv.unsafeS2t",
+          "group": "cjkConv.unsafeS2t@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.unsafeT2s",
+          "group": "cjkConv.unsafeT2s@1",
           "when": "editorHasSelection"
         }
       ],
@@ -171,8 +196,12 @@
         "label": "CJK 簡繁轉換"
       },
       {
-        "id": "cjkConv.charConversion",
+        "id": "cjkConv.safeConversion",
         "label": "字元級轉換"
+      },
+      {
+        "id": "cjkConv.unsafeConversion",
+        "label": "字元級轉換 (unsafe)"
       },
       {
         "id": "cjkConv.phraseConversion",
@@ -187,5 +216,9 @@
   },
   "engines": {
     "vscode": "^1.85.0"
+  },
+  "dependencies": {
+    "@lazy-cjk/zh-convert": "^1.0.58",
+    "@novel-segment/pretty-diff": "^1.0.28"
   }
 }

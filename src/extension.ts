@@ -22,13 +22,23 @@ interface ICJKQuickPickItem extends vscode.QuickPickItem {
 const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 	{
 		label: "$(text-size) 簡體 → 繁體",
-		description: "字元級轉換 (Simplified → Traditional)",
-		direction: EnumConvertDirection.CharS2T,
+		description: "安全模式：保守字元對應，避免誤轉",
+		direction: EnumConvertDirection.SafeCharS2T,
 	},
 	{
 		label: "$(text-size) 繁體 → 簡體",
-		description: "字元級轉換 (Traditional → Simplified)",
-		direction: EnumConvertDirection.CharT2S,
+		description: "安全模式：保守字元對應，避免誤轉",
+		direction: EnumConvertDirection.SafeCharT2S,
+	},
+	{
+		label: "$(warning) 簡體 → 繁體 (unsafe)",
+		description: "不安全模式：完整對應表，多義字可能被轉換",
+		direction: EnumConvertDirection.UnsafeCharS2T,
+	},
+	{
+		label: "$(warning) 繁體 → 簡體 (unsafe)",
+		description: "不安全模式：完整對應表，多義字可能被轉換",
+		direction: EnumConvertDirection.UnsafeCharT2S,
 	},
 	{
 		label: "$(book) 詞組簡轉繁",
@@ -43,8 +53,10 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 ];
 
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
-	[EnumConvertDirection.CharS2T]: "簡→繁",
-	[EnumConvertDirection.CharT2S]: "繁→簡",
+	[EnumConvertDirection.SafeCharS2T]: "簡→繁",
+	[EnumConvertDirection.SafeCharT2S]: "繁→簡",
+	[EnumConvertDirection.UnsafeCharS2T]: "簡→繁(unsafe)",
+	[EnumConvertDirection.UnsafeCharT2S]: "繁→簡(unsafe)",
 	[EnumConvertDirection.PhraseS2T]: "詞簡→繁",
 	[EnumConvertDirection.PhraseT2S]: "詞繁→簡",
 };
@@ -64,11 +76,6 @@ function getSelectedText(editor: vscode.TextEditor): string | undefined {
 
 /**
  * 執行轉換：讀取選取文字 → 轉換 → 寫回編輯器。
- * 支援一般編輯器以及 SCM Input Box、Search Input Box 等特殊輸入框。
- *
- * 原理：當快捷鍵在 SCM Input Box 或 Search Input Box 中觸發時，
- * 若使用者已選取文字，則透過剪貼簿進行替換。
- * 若無選取文字，則嘗試轉換整個輸入框的內容。
  */
 async function executeConversion(
 	direction: EnumConvertDirection,
@@ -136,11 +143,19 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	// 2) 直接轉換命令（右鍵選單 + keyboard shortcut）
-	const s2tCmd = vscode.commands.registerCommand("cjkConv.s2t", () =>
-		executeConversion(EnumConvertDirection.CharS2T),
+	const safeS2tCmd = vscode.commands.registerCommand("cjkConv.safeS2t", () =>
+		executeConversion(EnumConvertDirection.SafeCharS2T),
 	);
-	const t2sCmd = vscode.commands.registerCommand("cjkConv.t2s", () =>
-		executeConversion(EnumConvertDirection.CharT2S),
+	const safeT2sCmd = vscode.commands.registerCommand("cjkConv.safeT2s", () =>
+		executeConversion(EnumConvertDirection.SafeCharT2S),
+	);
+	const unsafeS2tCmd = vscode.commands.registerCommand(
+		"cjkConv.unsafeS2t",
+		() => executeConversion(EnumConvertDirection.UnsafeCharS2T),
+	);
+	const unsafeT2sCmd = vscode.commands.registerCommand(
+		"cjkConv.unsafeT2s",
+		() => executeConversion(EnumConvertDirection.UnsafeCharT2S),
 	);
 	const s2tPhraseCmd = vscode.commands.registerCommand(
 		"cjkConv.s2tPhrase",
@@ -154,8 +169,10 @@ export function activate(context: vscode.ExtensionContext): void {
 	// 將所有 disposables 加入 subscriptions
 	context.subscriptions.push(
 		menuCmd,
-		s2tCmd,
-		t2sCmd,
+		safeS2tCmd,
+		safeT2sCmd,
+		unsafeS2tCmd,
+		unsafeT2sCmd,
 		s2tPhraseCmd,
 		t2sPhraseCmd,
 	);
