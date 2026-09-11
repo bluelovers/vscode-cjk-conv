@@ -150,11 +150,11 @@
       },
       {
         "command": "vscode-cjk-conv.transliterate",
-        "title": "Slugify: 中文 → 連續拼音"
+        "title": "Slugify: CJK → 連續拼音"
       },
       {
         "command": "vscode-cjk-conv.slugify",
-        "title": "Slugify: 中文 → 分詞拼音"
+        "title": "Slugify: CJK → 分詞拼音"
       }
     ],
     "configuration": {

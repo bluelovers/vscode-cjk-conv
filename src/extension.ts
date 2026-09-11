@@ -145,13 +145,13 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 	},
 	// ── Slugify ──
 	{
-		label: "$(symbol-letter) 中文 → 連續拼音",
-		description: "你好世界 → nihaoshijie",
+		label: "$(symbol-letter) CJK → 連續拼音",
+		description: "中文/日文/韓文 → 連續拼音",
 		direction: EnumConvertDirection.transliterate,
 	},
 	{
-		label: "$(symbol-letter) 中文 → 分詞拼音",
-		description: "你好世界 → ni hao shi jie",
+		label: "$(symbol-letter) CJK → 分詞拼音",
+		description: "中文/日文/韓文 → 分詞拼音",
 		direction: EnumConvertDirection.slugify,
 	},
 ];
@@ -180,8 +180,8 @@ const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.circle2num]: "圈數→123",
 	[EnumConvertDirection.roman2num]: "羅馬→123",
 	[EnumConvertDirection.str2num_all]: "特殊→123",
-	[EnumConvertDirection.transliterate]: "中→連續拼音",
-	[EnumConvertDirection.slugify]: "中→分詞拼音",
+	[EnumConvertDirection.transliterate]: "CJK→連續拼音",
+	[EnumConvertDirection.slugify]: "CJK→分詞拼音",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
