@@ -1,7 +1,7 @@
 {
   "name": "vscode-cjk-conv",
   "displayName": "CJK Converter - 中文漢字轉換",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "在編輯器中快速將選取文字在CJK漢字之間互相轉換",
   "categories": [
     "Other"
@@ -34,12 +34,12 @@
     "version:bump:minor": "node --run version:bump -- --bump minor",
     "version:bump:patch": "node --run version:bump -- --bump patch",
     "version:bump:prerelease": "node --run version:bump -- --bump prerelease",
-    "publish:vscode": "pnpm run version:bump && node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package",
+    "publish:vscode": "pnpm run version:bump && node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package && node --run vscode:postpublish",
     "postpublish": "node --run postpublish:changelog && node --run postpublish:git:commit && node --run postpublish:git:tag && node --run postpublish:git:push",
-    "postpublish:changelog": "dotenv --override -- ynpx --quiet @yarn-tool/changelog && git add ./CHANGELOG.md",
+    "postpublish:changelog": "ynpx --quiet @yarn-tool/changelog && git add ./CHANGELOG.md",
     "postpublish:git:commit": "git add ./test/__file_snapshots__ & git commit -m \"chore(release): publish\" . & echo postpublish:git:commit",
     "postpublish:git:push": "git push --follow-tags",
-    "postpublish:git:tag": "dotenv --override -- ynpx --quiet @yarn-tool/tag",
+    "postpublish:git:tag": "ynpx --quiet @yarn-tool/tag",
     "postpublishOnly": "echo postpublishOnly",
     "compile": "dotenv --override -- tsc -p ./ && echo compile done",
     "esbuild-base": "pnpm dlx esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
@@ -47,6 +47,7 @@
     "sort-package-json": "yarn-tool sort",
     "vscode:prepublish": "node --run esbuild-base -- --minify",
     "vscode:publish": "dotenv --override -- pnpm vsce publish --no-dependencies",
+    "vscode:postpublish": "node --run postpublish",
     "vscode:package": "node --run package"
   },
   "contributes": {
