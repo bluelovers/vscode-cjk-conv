@@ -16,25 +16,25 @@ import { jp2zhs, jp2zht, zh2jp } from '@lazy-cjk/jp-table-convert';
 
 export enum EnumConvertDirection {
 	/** 字元簡轉繁 (safe) */
-	SafeCharS2T = 'safe-char-s2t',
+	cn2tw_min = 'safe-char-s2t',
 	/** 字元繁轉簡 (safe) */
-	SafeCharT2S = 'safe-char-t2s',
+	tw2cn_min = 'safe-char-t2s',
 	/** 日文 → 繁體中文 (safe) */
-	SafeJp2Zht = 'safe-jp2zht',
+	jp2zht = 'safe-jp2zht',
 	/** 日文 → 簡體中文 (safe) */
-	SafeJp2Zhs = 'safe-jp2zhs',
+	jp2zhs = 'safe-jp2zhs',
 	/** 中文 → 日文 (safe) */
-	SafeZh2Jp = 'safe-zh2jp',
+	zh2jp = 'safe-zh2jp',
 	/** 字元簡轉繁 (unsafe) — 更完整但可能誤轉 */
-	UnsafeCharS2T = 'unsafe-char-s2t',
+	cn2tw = 'unsafe-char-s2t',
 	/** 字元繁轉簡 (unsafe) — 更完整但可能誤轉 */
-	UnsafeCharT2S = 'unsafe-char-t2s',
+	tw2cn = 'unsafe-char-t2s',
 	/** 日文 → 繁體中文 (unsafe) */
-	UnsafeJp2Zht = 'unsafe-jp2zht',
+	jp2zht_unsafe = 'unsafe-jp2zht',
 	/** 日文 → 簡體中文 (unsafe) */
-	UnsafeJp2Zhs = 'unsafe-jp2zhs',
+	jp2zhs_unsafe = 'unsafe-jp2zhs',
 	/** 中文 → 日文 (unsafe) */
-	UnsafeZh2Jp = 'unsafe-zh2jp',
+	zh2jp_unsafe = 'unsafe-zh2jp',
 	/** 詞組簡轉繁 */
 	PhraseS2T = 'phrase-s2t',
 	/** 詞組繁轉簡 */
@@ -56,27 +56,27 @@ export function convert(
 ): string {
 	switch (direction) {
 		// ── Safe 模式：使用 min 版本（保守對應表）──
-		case EnumConvertDirection.SafeCharS2T:
+		case EnumConvertDirection.cn2tw_min:
 			return cn2tw_min(text);
-		case EnumConvertDirection.SafeCharT2S:
+		case EnumConvertDirection.tw2cn_min:
 			return tw2cn_min(text);
-		case EnumConvertDirection.SafeJp2Zht:
+		case EnumConvertDirection.jp2zht:
 			return jp2zht(text);
-		case EnumConvertDirection.SafeJp2Zhs:
+		case EnumConvertDirection.jp2zhs:
 			return jp2zhs(text);
-		case EnumConvertDirection.SafeZh2Jp:
+		case EnumConvertDirection.zh2jp:
 			return zh2jp(text);
 
 		// ── Unsafe 模式：使用完整對應表（多義字可能被轉換）──
-		case EnumConvertDirection.UnsafeCharS2T:
+		case EnumConvertDirection.cn2tw:
 			return cn2tw(text);
-		case EnumConvertDirection.UnsafeCharT2S:
+		case EnumConvertDirection.tw2cn:
 			return tw2cn(text);
-		case EnumConvertDirection.UnsafeJp2Zht:
+		case EnumConvertDirection.jp2zht_unsafe:
 			return jp2zht(text, { safe: false });
-		case EnumConvertDirection.UnsafeJp2Zhs:
+		case EnumConvertDirection.jp2zhs_unsafe:
 			return jp2zhs(text, { safe: false });
-		case EnumConvertDirection.UnsafeZh2Jp:
+		case EnumConvertDirection.zh2jp_unsafe:
 			return zh2jp(text, { safe: false });
 
 		// ── 詞組級：目前仍為 dummy ──

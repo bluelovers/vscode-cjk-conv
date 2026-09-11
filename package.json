@@ -42,43 +42,43 @@
         "icon": "$(replace)"
       },
       {
-        "command": "vscode-cjk-conv.safeS2t",
+        "command": "vscode-cjk-conv.cn2tw_min",
         "title": "ZH: 簡體 → 繁體"
       },
       {
-        "command": "vscode-cjk-conv.safeT2s",
+        "command": "vscode-cjk-conv.tw2cn_min",
         "title": "ZH: 繁體 → 簡體"
       },
       {
-        "command": "vscode-cjk-conv.safeJp2Zht",
+        "command": "vscode-cjk-conv.jp2zht",
         "title": "JP: 日文 → 繁體中文"
       },
       {
-        "command": "vscode-cjk-conv.safeJp2Zhs",
+        "command": "vscode-cjk-conv.jp2zhs",
         "title": "JP: 日文 → 簡體中文"
       },
       {
-        "command": "vscode-cjk-conv.safeZh2Jp",
+        "command": "vscode-cjk-conv.zh2jp",
         "title": "JP: 中文 → 日文"
       },
       {
-        "command": "vscode-cjk-conv.unsafeS2t",
+        "command": "vscode-cjk-conv.cn2tw",
         "title": "ZH: 簡體 → 繁體 (unsafe)"
       },
       {
-        "command": "vscode-cjk-conv.unsafeT2s",
+        "command": "vscode-cjk-conv.tw2cn",
         "title": "ZH: 繁體 → 簡體 (unsafe)"
       },
       {
-        "command": "vscode-cjk-conv.unsafeJp2Zht",
+        "command": "vscode-cjk-conv.jp2zht_unsafe",
         "title": "JP: 日文 → 繁體中文 (unsafe)"
       },
       {
-        "command": "vscode-cjk-conv.unsafeJp2Zhs",
+        "command": "vscode-cjk-conv.jp2zhs_unsafe",
         "title": "JP: 日文 → 簡體中文 (unsafe)"
       },
       {
-        "command": "vscode-cjk-conv.unsafeZh2Jp",
+        "command": "vscode-cjk-conv.zh2jp_unsafe",
         "title": "JP: 中文 → 日文 (unsafe)"
       },
       {
@@ -112,25 +112,25 @@
         "when": "editorTextFocus && editorHasSelection"
       },
       {
-        "command": "vscode-cjk-conv.safeS2t",
+        "command": "vscode-cjk-conv.cn2tw_min",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "vscode-cjk-conv.safeT2s",
+        "command": "vscode-cjk-conv.tw2cn_min",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "vscode-cjk-conv.safeS2t",
+        "command": "vscode-cjk-conv.cn2tw_min",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "searchInputBoxFocus"
       },
       {
-        "command": "vscode-cjk-conv.safeT2s",
+        "command": "vscode-cjk-conv.tw2cn_min",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "searchInputBoxFocus"
@@ -168,54 +168,54 @@
       ],
       "vscode-cjk-conv.010_zh": [
         {
-          "command": "vscode-cjk-conv.safeS2t",
+          "command": "vscode-cjk-conv.cn2tw_min",
           "group": "vscode-cjk-conv.010_safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.safeT2s",
+          "command": "vscode-cjk-conv.tw2cn_min",
           "group": "vscode-cjk-conv.010_safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.unsafeS2t",
+          "command": "vscode-cjk-conv.cn2tw",
           "group": "vscode-cjk-conv.010_unsafe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.unsafeT2s",
+          "command": "vscode-cjk-conv.tw2cn",
           "group": "vscode-cjk-conv.010_unsafe",
           "when": "editorHasSelection"
         }
       ],
       "vscode-cjk-conv.050_jp": [
         {
-          "command": "vscode-cjk-conv.safeJp2Zht",
+          "command": "vscode-cjk-conv.jp2zht",
           "group": "vscode-cjk-conv.050_safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.safeJp2Zhs",
+          "command": "vscode-cjk-conv.jp2zhs",
           "group": "vscode-cjk-conv.050_safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.safeZh2Jp",
+          "command": "vscode-cjk-conv.zh2jp",
           "group": "vscode-cjk-conv.050_safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.unsafeJp2Zht",
+          "command": "vscode-cjk-conv.jp2zht_unsafe",
           "group": "vscode-cjk-conv.050_unsafe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.unsafeJp2Zhs",
+          "command": "vscode-cjk-conv.jp2zhs_unsafe",
           "group": "vscode-cjk-conv.050_unsafe",
           "when": "editorHasSelection"
         },
         {
-          "command": "vscode-cjk-conv.unsafeZh2Jp",
+          "command": "vscode-cjk-conv.zh2jp_unsafe",
           "group": "vscode-cjk-conv.050_unsafe",
           "when": "editorHasSelection"
         }

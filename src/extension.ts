@@ -24,55 +24,55 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 	{
 		label: "$(text-size) 簡體 → 繁體",
 		description: "安全模式：保守字元對應，避免誤轉",
-		direction: EnumConvertDirection.SafeCharS2T,
+		direction: EnumConvertDirection.cn2tw_min,
 	},
 	{
 		label: "$(text-size) 繁體 → 簡體",
 		description: "安全模式：保守字元對應，避免誤轉",
-		direction: EnumConvertDirection.SafeCharT2S,
+		direction: EnumConvertDirection.tw2cn_min,
 	},
 	// ── JP Safe ──
 	{
 		label: "$(text-size) 日文 → 繁體中文",
 		description: "安全模式：日文漢字轉繁體",
-		direction: EnumConvertDirection.SafeJp2Zht,
+		direction: EnumConvertDirection.jp2zht,
 	},
 	{
 		label: "$(text-size) 日文 → 簡體中文",
 		description: "安全模式：日文漢字轉簡體",
-		direction: EnumConvertDirection.SafeJp2Zhs,
+		direction: EnumConvertDirection.jp2zhs,
 	},
 	{
 		label: "$(text-size) 中文 → 日文",
 		description: "安全模式：中文漢字轉日文",
-		direction: EnumConvertDirection.SafeZh2Jp,
+		direction: EnumConvertDirection.zh2jp,
 	},
 	// ── CJK Unsafe ──
 	{
 		label: "$(warning) 簡體 → 繁體 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
-		direction: EnumConvertDirection.UnsafeCharS2T,
+		direction: EnumConvertDirection.cn2tw,
 	},
 	{
 		label: "$(warning) 繁體 → 簡體 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
-		direction: EnumConvertDirection.UnsafeCharT2S,
+		direction: EnumConvertDirection.tw2cn,
 	},
 	// ── JP Unsafe ──
 	{
 		label: "$(warning) 日文 → 繁體中文 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
-		direction: EnumConvertDirection.UnsafeJp2Zht,
+		direction: EnumConvertDirection.jp2zht_unsafe,
 	},
 	{
 		label: "$(warning) 日文 → 簡體中文 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
-		direction: EnumConvertDirection.UnsafeJp2Zhs,
+		direction: EnumConvertDirection.jp2zhs_unsafe,
 	},
 	{
 		label: "$(warning) 中文 → 日文 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
-		direction: EnumConvertDirection.UnsafeZh2Jp,
+		direction: EnumConvertDirection.zh2jp_unsafe,
 	},
 	// ── Phrase ──
 	{
@@ -88,16 +88,16 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 ];
 
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
-	[EnumConvertDirection.SafeCharS2T]: "簡→繁",
-	[EnumConvertDirection.SafeCharT2S]: "繁→簡",
-	[EnumConvertDirection.SafeJp2Zht]: "日→繁",
-	[EnumConvertDirection.SafeJp2Zhs]: "日→簡",
-	[EnumConvertDirection.SafeZh2Jp]: "中→日",
-	[EnumConvertDirection.UnsafeCharS2T]: "簡→繁(unsafe)",
-	[EnumConvertDirection.UnsafeCharT2S]: "繁→簡(unsafe)",
-	[EnumConvertDirection.UnsafeJp2Zht]: "日→繁(unsafe)",
-	[EnumConvertDirection.UnsafeJp2Zhs]: "日→簡(unsafe)",
-	[EnumConvertDirection.UnsafeZh2Jp]: "中→日(unsafe)",
+	[EnumConvertDirection.cn2tw_min]: "簡→繁",
+	[EnumConvertDirection.tw2cn_min]: "繁→簡",
+	[EnumConvertDirection.jp2zht]: "日→繁",
+	[EnumConvertDirection.jp2zhs]: "日→簡",
+	[EnumConvertDirection.zh2jp]: "中→日",
+	[EnumConvertDirection.cn2tw]: "簡→繁(unsafe)",
+	[EnumConvertDirection.tw2cn]: "繁→簡(unsafe)",
+	[EnumConvertDirection.jp2zht_unsafe]: "日→繁(unsafe)",
+	[EnumConvertDirection.jp2zhs_unsafe]: "日→簡(unsafe)",
+	[EnumConvertDirection.zh2jp_unsafe]: "中→日(unsafe)",
 	[EnumConvertDirection.PhraseS2T]: "詞簡→繁",
 	[EnumConvertDirection.PhraseT2S]: "詞繁→簡",
 };
@@ -184,40 +184,40 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	// 2) 直接轉換命令（右鍵選單 + keyboard shortcut）
-	const safeS2tCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeS2t", () =>
-		executeConversion(EnumConvertDirection.SafeCharS2T),
+	const safeS2tCmd = vscode.commands.registerCommand("vscode-cjk-conv.cn2tw_min", () =>
+		executeConversion(EnumConvertDirection.cn2tw_min),
 	);
-	const safeT2sCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeT2s", () =>
-		executeConversion(EnumConvertDirection.SafeCharT2S),
+	const safeT2sCmd = vscode.commands.registerCommand("vscode-cjk-conv.tw2cn_min", () =>
+		executeConversion(EnumConvertDirection.tw2cn_min),
 	);
-	const safeJp2ZhtCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeJp2Zht", () =>
-		executeConversion(EnumConvertDirection.SafeJp2Zht),
+	const safeJp2ZhtCmd = vscode.commands.registerCommand("vscode-cjk-conv.jp2zht", () =>
+		executeConversion(EnumConvertDirection.jp2zht),
 	);
-	const safeJp2ZhsCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeJp2Zhs", () =>
-		executeConversion(EnumConvertDirection.SafeJp2Zhs),
+	const safeJp2ZhsCmd = vscode.commands.registerCommand("vscode-cjk-conv.jp2zhs", () =>
+		executeConversion(EnumConvertDirection.jp2zhs),
 	);
-	const safeZh2JpCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeZh2Jp", () =>
-		executeConversion(EnumConvertDirection.SafeZh2Jp),
+	const safeZh2JpCmd = vscode.commands.registerCommand("vscode-cjk-conv.zh2jp", () =>
+		executeConversion(EnumConvertDirection.zh2jp),
 	);
 	const unsafeS2tCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.unsafeS2t",
-		() => executeConversion(EnumConvertDirection.UnsafeCharS2T),
+		"vscode-cjk-conv.cn2tw",
+		() => executeConversion(EnumConvertDirection.cn2tw),
 	);
 	const unsafeT2sCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.unsafeT2s",
-		() => executeConversion(EnumConvertDirection.UnsafeCharT2S),
+		"vscode-cjk-conv.tw2cn",
+		() => executeConversion(EnumConvertDirection.tw2cn),
 	);
 	const unsafeJp2ZhtCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.unsafeJp2Zht",
-		() => executeConversion(EnumConvertDirection.UnsafeJp2Zht),
+		"vscode-cjk-conv.jp2zht_unsafe",
+		() => executeConversion(EnumConvertDirection.jp2zht_unsafe),
 	);
 	const unsafeJp2ZhsCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.unsafeJp2Zhs",
-		() => executeConversion(EnumConvertDirection.UnsafeJp2Zhs),
+		"vscode-cjk-conv.jp2zhs_unsafe",
+		() => executeConversion(EnumConvertDirection.jp2zhs_unsafe),
 	);
 	const unsafeZh2JpCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.unsafeZh2Jp",
-		() => executeConversion(EnumConvertDirection.UnsafeZh2Jp),
+		"vscode-cjk-conv.zh2jp_unsafe",
+		() => executeConversion(EnumConvertDirection.zh2jp_unsafe),
 	);
 	const s2tPhraseCmd = vscode.commands.registerCommand(
 		"vscode-cjk-conv.s2tPhrase",
