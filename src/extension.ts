@@ -159,7 +159,7 @@ async function executeConversion(
 export function activate(context: vscode.ExtensionContext): void {
 	// 1) Quick Pick 選單命令
 	const menuCmd = vscode.commands.registerCommand(
-		"vscode-cjk-conv.menu",
+		"vscode-cjk-conv.900_quickpick",
 		async () => {
 			const editor = vscode.window.activeTextEditor;
 			if (!editor || editor.selection.isEmpty) {
