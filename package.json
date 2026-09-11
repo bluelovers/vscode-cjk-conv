@@ -1,11 +1,19 @@
 {
   "name": "vscode-cjk-conv",
   "displayName": "CJK Converter - 中文漢字轉換",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "在編輯器中快速將選取文字在CJK漢字之間互相轉換",
   "categories": [
     "Other"
   ],
+  "homepage": "https://github.com/bluelovers/vscode-cjk-conv#readme",
+  "bugs": {
+    "url": "https://github.com/bluelovers/vscode-cjk-conv/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bluelovers/vscode-cjk-conv.git"
+  },
   "license": "CC-BY-NC-SA-4.0",
   "publisher": "bluelovers",
   "main": "./out/extension.js",
@@ -34,8 +42,8 @@
     "postpublish:git:tag": "dotenv --override -- ynpx --quiet @yarn-tool/tag",
     "postpublishOnly": "echo postpublishOnly",
     "compile": "dotenv --override -- tsc -p ./ && echo compile done",
-    "package": "dotenv --override -- vsce package --no-dependencies",
     "esbuild-base": "pnpm dlx esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "package": "dotenv --override -- vsce package --no-dependencies",
     "sort-package-json": "yarn-tool sort",
     "vscode:prepublish": "node --run esbuild-base -- --minify",
     "vscode:publish": "dotenv --override -- pnpm vsce publish --no-dependencies",
