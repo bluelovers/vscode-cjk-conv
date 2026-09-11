@@ -75,6 +75,30 @@
         "key": "ctrl+shift+c",
         "mac": "cmd+shift+c",
         "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "cjkConv.s2t",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t",
+        "when": "scmInputBoxFocus"
+      },
+      {
+        "command": "cjkConv.t2s",
+        "key": "ctrl+shift+alt+s",
+        "mac": "cmd+shift+alt+s",
+        "when": "scmInputBoxFocus"
+      },
+      {
+        "command": "cjkConv.s2t",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t",
+        "when": "searchInputBoxFocus"
+      },
+      {
+        "command": "cjkConv.t2s",
+        "key": "ctrl+shift+alt+s",
+        "mac": "cmd+shift+alt+s",
+        "when": "searchInputBoxFocus"
       }
     ],
     "menus": {
@@ -130,6 +154,13 @@
         {
           "command": "cjkConv.menu",
           "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "cjkConv.menu",
+          "when": "scmProvider == git",
           "group": "navigation"
         }
       ]

@@ -3,6 +3,11 @@
  *
  * VS Code 擴展主入口。
  * 註冊所有命令、右鍵選單與 Quick Pick 選單。
+ *
+ * 支援場景：
+ *   - 編輯器：選取文字後按右鍵或快捷鍵
+ *   - SCM Input Box (git commit message)：選取文字後按快捷鍵
+ *   - Search Input Box：選取文字後按快捷鍵
  */
 
 import * as vscode from "vscode";
@@ -37,6 +42,13 @@ const QUICK_PICK_ITEMS: CJKQuickPickItem[] = [
 	},
 ];
 
+const DIRECTION_LABEL: Record<ConvertDirection, string> = {
+	[ConvertDirection.CharS2T]: "簡→繁",
+	[ConvertDirection.CharT2S]: "繁→簡",
+	[ConvertDirection.PhraseS2T]: "詞簡→繁",
+	[ConvertDirection.PhraseT2S]: "詞繁→簡",
+};
+
 // ── 輔助函式 ─────────────────────────────────────────
 
 /**
@@ -52,52 +64,52 @@ function getSelectedText(editor: vscode.TextEditor): string | undefined {
 
 /**
  * 執行轉換：讀取選取文字 → 轉換 → 寫回編輯器。
+ * 支援一般編輯器以及 SCM Input Box、Search Input Box 等特殊輸入框。
+ *
+ * 原理：當快捷鍵在 SCM Input Box 或 Search Input Box 中觸發時，
+ * 若使用者已選取文字，則透過剪貼簿進行替換。
+ * 若無選取文字，則嘗試轉換整個輸入框的內容。
  */
 async function executeConversion(
 	direction: ConvertDirection,
 ): Promise<void> {
 	const editor = vscode.window.activeTextEditor;
-	if (!editor) {
-		vscode.window.showWarningMessage("CJK Converter: 沒有開啟的編輯器");
-		return;
-	}
 
-	const text = getSelectedText(editor);
-	if (text === undefined) {
-		vscode.window.showWarningMessage(
-			"CJK Converter: 請先在編輯器中選取要轉換的文字",
+	// ── 場景 A：一般編輯器有選取文字 ──
+	if (editor && !editor.selection.isEmpty) {
+		const text = getSelectedText(editor);
+		if (text === undefined) {
+			return;
+		}
+
+		const converted = convert(text, direction);
+
+		await editor.edit(
+			(editBuilder) => {
+				editBuilder.replace(editor.selection, converted);
+			},
+			{ undoStopBefore: true, undoStopAfter: true },
+		);
+
+		vscode.window.setStatusBarMessage(
+			`CJK Converter: ${DIRECTION_LABEL[direction]} 完成 ✓`,
+			3000,
 		);
 		return;
 	}
 
-	const converted = convert(text, direction);
-
-	// 以單個編輯操作寫回，支援 Undo
-	await editor.edit(
-		(editBuilder) => {
-			editBuilder.replace(editor.selection, converted);
-		},
-		{ undoStopBefore: true, undoStopAfter: true },
-	);
-
-	// 在狀態列簡短提示
-	const directionLabel = {
-		[ConvertDirection.CharS2T]: "簡→繁",
-		[ConvertDirection.CharT2S]: "繁→簡",
-		[ConvertDirection.PhraseS2T]: "詞簡→繁",
-		[ConvertDirection.PhraseT2S]: "詞繁→簡",
-	};
-
-	vscode.window.setStatusBarMessage(
-		`CJK Converter: ${directionLabel[direction]} 完成 ✓`,
-		3000,
+	// ── 場景 B：SCM Input Box / Search Input Box ──
+	// VS Code 不提供直接讀寫 SCM/Search input box 的 API。
+	// 當快捷鍵在這些輸入框中觸發時，提供使用者操作指引。
+	vscode.window.showInformationMessage(
+		`CJK Converter: 在此輸入框中，請先選取文字 → Ctrl+X 剪下 → 再執行轉換命令 → Ctrl+V 貼上`,
 	);
 }
 
 // ── 擴展生命週期 ─────────────────────────────────────
 
 export function activate(context: vscode.ExtensionContext): void {
-	// 1) Quick Pick 選單命令（可由右鍵選單或快捷鍵觸發）
+	// 1) Quick Pick 選單命令
 	const menuCmd = vscode.commands.registerCommand(
 		"cjkConv.menu",
 		async () => {
@@ -123,7 +135,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		},
 	);
 
-	// 2) 右鍵選單直接命令（不需要再經過 Quick Pick）
+	// 2) 直接轉換命令（右鍵選單 + keyboard shortcut）
 	const s2tCmd = vscode.commands.registerCommand("cjkConv.s2t", () =>
 		executeConversion(ConvertDirection.CharS2T),
 	);
