@@ -1,7 +1,7 @@
 {
   "name": "vscode-cjk-conv",
   "displayName": "CJK Converter - 中文漢字轉換",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "在編輯器中快速將選取文字在CJK漢字之間互相轉換",
   "categories": [
     "Other"

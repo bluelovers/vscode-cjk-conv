@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.1.3](https://github.com/bluelovers/vscode-cjk-conv/compare/vscode-cjk-conv@0.1.2...vscode-cjk-conv@0.1.3) (2026-09-11)
+
+
+
+### ✨　Features
+
+* **jp:** 新增日文假名轉換與數字轉漢字功能 ([a8a0f2e](https://github.com/bluelovers/vscode-cjk-conv/commit/a8a0f2e6d90c778ccf271c0f82101a9039567c83))
+* **num:** 新增圈圈與羅馬數字轉換功能 ([155e8e5](https://github.com/bluelovers/vscode-cjk-conv/commit/155e8e5753b2cce3d48e090c0dea3afd763020da))
+* **num:** 新增全形半形轉換與數字轉換功能 ([f16fc02](https://github.com/bluelovers/vscode-cjk-conv/commit/f16fc02046b7fee642e13c81f143c33f5124b600))
+* **slugify:** 新增中文拼音與 Slugify 轉換功能 ([f4a10a5](https://github.com/bluelovers/vscode-cjk-conv/commit/f4a10a5c65b64dfa4b01c3512a2d624c63e20d05))
+
+
+### 💎　Styles
+
+* **ui:** 更新 Slugify 功能描述以涵蓋更多 CJK 字元 ([90de748](https://github.com/bluelovers/vscode-cjk-conv/commit/90de74876b23e694a6da184db16e67a8b6c7635b))
+* **ui:** 優化指令選單顯示名稱 ([57003fc](https://github.com/bluelovers/vscode-cjk-conv/commit/57003fc5935ec0434a4c2ba5bfb87725fee9babe))
+
+
+
 ## 0.1.2 (2026-09-11)
 
 
