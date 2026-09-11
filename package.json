@@ -47,12 +47,36 @@
         "title": "CJK: 繁體 → 簡體"
       },
       {
+        "command": "cjkConv.safeJp2Zht",
+        "title": "JP: 日文 → 繁體中文"
+      },
+      {
+        "command": "cjkConv.safeJp2Zhs",
+        "title": "JP: 日文 → 簡體中文"
+      },
+      {
+        "command": "cjkConv.safeZh2Jp",
+        "title": "JP: 中文 → 日文"
+      },
+      {
         "command": "cjkConv.unsafeS2t",
         "title": "CJK: 簡體 → 繁體 (unsafe)"
       },
       {
         "command": "cjkConv.unsafeT2s",
         "title": "CJK: 繁體 → 簡體 (unsafe)"
+      },
+      {
+        "command": "cjkConv.unsafeJp2Zht",
+        "title": "JP: 日文 → 繁體中文 (unsafe)"
+      },
+      {
+        "command": "cjkConv.unsafeJp2Zhs",
+        "title": "JP: 日文 → 簡體中文 (unsafe)"
+      },
+      {
+        "command": "cjkConv.unsafeZh2Jp",
+        "title": "JP: 中文 → 日文 (unsafe)"
       },
       {
         "command": "cjkConv.s2tPhrase",
@@ -124,18 +148,23 @@
           "when": "editorHasSelection"
         },
         {
+          "submenu": "cjkConv.jpConversion",
+          "group": "2_cjkConv.jp@1",
+          "when": "editorHasSelection"
+        },
+        {
           "submenu": "cjkConv.unsafeConversion",
-          "group": "2_cjkConv.unsafe@1",
+          "group": "-1_cjkConv.unsafe@1",
           "when": "editorHasSelection"
         },
         {
           "submenu": "cjkConv.phraseConversion",
-          "group": "3_cjkConv.phrase@1",
+          "group": "4_cjkConv.phrase@1",
           "when": "editorHasSelection"
         },
         {
           "command": "cjkConv.menu",
-          "group": "4_cjkConv.quickpick@1",
+          "group": "5_cjkConv.quickpick@1",
           "when": "editorHasSelection"
         }
       ],
@@ -148,6 +177,38 @@
         {
           "command": "cjkConv.safeT2s",
           "group": "2_cjkConv.safeT2s@1",
+          "when": "editorHasSelection"
+        }
+      ],
+      "cjkConv.jpConversion": [
+        {
+          "command": "cjkConv.safeJp2Zht",
+          "group": "1_cjkConv.jp2Zht@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.safeJp2Zhs",
+          "group": "2_cjkConv.jp2Zhs@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.safeZh2Jp",
+          "group": "3_cjkConv.zh2Jp@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.unsafeJp2Zht",
+          "group": "-1_cjkConv.unsafeJp2Zht@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.unsafeJp2Zhs",
+          "group": "5_cjkConv.unsafeJp2Zhs@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.unsafeZh2Jp",
+          "group": "6_cjkConv.unsafeZh2Jp@1",
           "when": "editorHasSelection"
         }
       ],
@@ -198,6 +259,10 @@
       {
         "id": "cjkConv.safeConversion",
         "label": "字元級轉換"
+      },
+      {
+        "id": "cjkConv.jpConversion",
+        "label": "日文轉換 (JP)"
       },
       {
         "id": "cjkConv.unsafeConversion",

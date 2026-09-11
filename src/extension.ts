@@ -20,6 +20,7 @@ interface ICJKQuickPickItem extends vscode.QuickPickItem {
 }
 
 const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
+	// ── CJK Safe ──
 	{
 		label: "$(text-size) 簡體 → 繁體",
 		description: "安全模式：保守字元對應，避免誤轉",
@@ -30,6 +31,23 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		description: "安全模式：保守字元對應，避免誤轉",
 		direction: EnumConvertDirection.SafeCharT2S,
 	},
+	// ── JP Safe ──
+	{
+		label: "$(text-size) 日文 → 繁體中文",
+		description: "安全模式：日文漢字轉繁體",
+		direction: EnumConvertDirection.SafeJp2Zht,
+	},
+	{
+		label: "$(text-size) 日文 → 簡體中文",
+		description: "安全模式：日文漢字轉簡體",
+		direction: EnumConvertDirection.SafeJp2Zhs,
+	},
+	{
+		label: "$(text-size) 中文 → 日文",
+		description: "安全模式：中文漢字轉日文",
+		direction: EnumConvertDirection.SafeZh2Jp,
+	},
+	// ── CJK Unsafe ──
 	{
 		label: "$(warning) 簡體 → 繁體 (unsafe)",
 		description: "不安全模式：完整對應表，多義字可能被轉換",
@@ -40,6 +58,23 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		description: "不安全模式：完整對應表，多義字可能被轉換",
 		direction: EnumConvertDirection.UnsafeCharT2S,
 	},
+	// ── JP Unsafe ──
+	{
+		label: "$(warning) 日文 → 繁體中文 (unsafe)",
+		description: "不安全模式：完整對應表，多義字可能被轉換",
+		direction: EnumConvertDirection.UnsafeJp2Zht,
+	},
+	{
+		label: "$(warning) 日文 → 簡體中文 (unsafe)",
+		description: "不安全模式：完整對應表，多義字可能被轉換",
+		direction: EnumConvertDirection.UnsafeJp2Zhs,
+	},
+	{
+		label: "$(warning) 中文 → 日文 (unsafe)",
+		description: "不安全模式：完整對應表，多義字可能被轉換",
+		direction: EnumConvertDirection.UnsafeZh2Jp,
+	},
+	// ── Phrase ──
 	{
 		label: "$(book) 詞組簡轉繁",
 		description: "詞組級轉換 (Phrase S→T)",
@@ -55,8 +90,14 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.SafeCharS2T]: "簡→繁",
 	[EnumConvertDirection.SafeCharT2S]: "繁→簡",
+	[EnumConvertDirection.SafeJp2Zht]: "日→繁",
+	[EnumConvertDirection.SafeJp2Zhs]: "日→簡",
+	[EnumConvertDirection.SafeZh2Jp]: "中→日",
 	[EnumConvertDirection.UnsafeCharS2T]: "簡→繁(unsafe)",
 	[EnumConvertDirection.UnsafeCharT2S]: "繁→簡(unsafe)",
+	[EnumConvertDirection.UnsafeJp2Zht]: "日→繁(unsafe)",
+	[EnumConvertDirection.UnsafeJp2Zhs]: "日→簡(unsafe)",
+	[EnumConvertDirection.UnsafeZh2Jp]: "中→日(unsafe)",
 	[EnumConvertDirection.PhraseS2T]: "詞簡→繁",
 	[EnumConvertDirection.PhraseT2S]: "詞繁→簡",
 };
@@ -149,6 +190,15 @@ export function activate(context: vscode.ExtensionContext): void {
 	const safeT2sCmd = vscode.commands.registerCommand("cjkConv.safeT2s", () =>
 		executeConversion(EnumConvertDirection.SafeCharT2S),
 	);
+	const safeJp2ZhtCmd = vscode.commands.registerCommand("cjkConv.safeJp2Zht", () =>
+		executeConversion(EnumConvertDirection.SafeJp2Zht),
+	);
+	const safeJp2ZhsCmd = vscode.commands.registerCommand("cjkConv.safeJp2Zhs", () =>
+		executeConversion(EnumConvertDirection.SafeJp2Zhs),
+	);
+	const safeZh2JpCmd = vscode.commands.registerCommand("cjkConv.safeZh2Jp", () =>
+		executeConversion(EnumConvertDirection.SafeZh2Jp),
+	);
 	const unsafeS2tCmd = vscode.commands.registerCommand(
 		"cjkConv.unsafeS2t",
 		() => executeConversion(EnumConvertDirection.UnsafeCharS2T),
@@ -156,6 +206,18 @@ export function activate(context: vscode.ExtensionContext): void {
 	const unsafeT2sCmd = vscode.commands.registerCommand(
 		"cjkConv.unsafeT2s",
 		() => executeConversion(EnumConvertDirection.UnsafeCharT2S),
+	);
+	const unsafeJp2ZhtCmd = vscode.commands.registerCommand(
+		"cjkConv.unsafeJp2Zht",
+		() => executeConversion(EnumConvertDirection.UnsafeJp2Zht),
+	);
+	const unsafeJp2ZhsCmd = vscode.commands.registerCommand(
+		"cjkConv.unsafeJp2Zhs",
+		() => executeConversion(EnumConvertDirection.UnsafeJp2Zhs),
+	);
+	const unsafeZh2JpCmd = vscode.commands.registerCommand(
+		"cjkConv.unsafeZh2Jp",
+		() => executeConversion(EnumConvertDirection.UnsafeZh2Jp),
 	);
 	const s2tPhraseCmd = vscode.commands.registerCommand(
 		"cjkConv.s2tPhrase",
@@ -171,8 +233,14 @@ export function activate(context: vscode.ExtensionContext): void {
 		menuCmd,
 		safeS2tCmd,
 		safeT2sCmd,
+		safeJp2ZhtCmd,
+		safeJp2ZhsCmd,
+		safeZh2JpCmd,
 		unsafeS2tCmd,
 		unsafeT2sCmd,
+		unsafeJp2ZhtCmd,
+		unsafeJp2ZhsCmd,
+		unsafeZh2JpCmd,
 		s2tPhraseCmd,
 		t2sPhraseCmd,
 	);
