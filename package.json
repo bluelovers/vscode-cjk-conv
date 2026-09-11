@@ -120,58 +120,58 @@
       "cjkConv.menu": [
         {
           "submenu": "cjkConv.safeConversion",
-          "group": "cjkConv.safe@1",
+          "group": "1_cjkConv.safe@1",
           "when": "editorHasSelection"
         },
         {
           "submenu": "cjkConv.unsafeConversion",
-          "group": "cjkConv.unsafe@1",
+          "group": "2_cjkConv.unsafe@1",
           "when": "editorHasSelection"
         },
         {
           "submenu": "cjkConv.phraseConversion",
-          "group": "cjkConv.phrase@1",
+          "group": "3_cjkConv.phrase@1",
           "when": "editorHasSelection"
         },
         {
           "command": "cjkConv.menu",
-          "group": "cjkConv.quickpick@1",
+          "group": "4_cjkConv.quickpick@1",
           "when": "editorHasSelection"
         }
       ],
       "cjkConv.safeConversion": [
         {
           "command": "cjkConv.safeS2t",
-          "group": "cjkConv.safeS2t@1",
+          "group": "1_cjkConv.safeS2t@1",
           "when": "editorHasSelection"
         },
         {
           "command": "cjkConv.safeT2s",
-          "group": "cjkConv.safeT2s@1",
+          "group": "2_cjkConv.safeT2s@1",
           "when": "editorHasSelection"
         }
       ],
       "cjkConv.unsafeConversion": [
         {
           "command": "cjkConv.unsafeS2t",
-          "group": "cjkConv.unsafeS2t@1",
+          "group": "1_cjkConv.unsafeS2t@1",
           "when": "editorHasSelection"
         },
         {
           "command": "cjkConv.unsafeT2s",
-          "group": "cjkConv.unsafeT2s@1",
+          "group": "2_cjkConv.unsafeT2s@1",
           "when": "editorHasSelection"
         }
       ],
       "cjkConv.phraseConversion": [
         {
           "command": "cjkConv.s2tPhrase",
-          "group": "cjkConv.s2tPhrase@1",
+          "group": "1_cjkConv.s2tPhrase@1",
           "when": "editorHasSelection"
         },
         {
           "command": "cjkConv.t2sPhrase",
-          "group": "cjkConv.t2sPhrase@1",
+          "group": "2_cjkConv.t2sPhrase@1",
           "when": "editorHasSelection"
         }
       ],
