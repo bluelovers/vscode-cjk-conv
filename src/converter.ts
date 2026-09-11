@@ -21,6 +21,7 @@ import {
 	toHalfNumber,
 } from '@lazy-cjk/fullhalf';
 import { zh2num, num2zh } from '@lazy-cjk/zh2num';
+import { circle2num, roman2num, str2num } from 'normalize-num';
 
 // ── 介面 ──────────────────────────────────────────────
 
@@ -65,6 +66,12 @@ export enum EnumConvertDirection {
 	zh2num = 'zh2num',
 	/** 阿拉伯數字 → 中文數字 */
 	num2zh = 'num2zh',
+	/** 圈圈數字 → 阿拉伯數字 ①②③ → 123 */
+	circle2num = 'circle2num',
+	/** 羅馬數字 → 阿拉伯數字 ⅠⅡⅢ → 123 */
+	roman2num = 'roman2num',
+	/** 所有特殊數字 → 阿拉伯數字 (circle + roman) */
+	str2num_all = 'str2num_all',
 }
 
 // ── 轉換實作 ──────────────────────────────────────────
@@ -130,6 +137,14 @@ export function convert(
 			return String(zh2num(text));
 		case EnumConvertDirection.num2zh:
 			return num2zh(text);
+
+		// ── normalize-num：圈圈/羅馬數字轉換 ──
+		case EnumConvertDirection.circle2num:
+			return circle2num(text);
+		case EnumConvertDirection.roman2num:
+			return roman2num(text);
+		case EnumConvertDirection.str2num_all:
+			return str2num(text, { all: true });
 	}
 }
 

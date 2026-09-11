@@ -127,6 +127,22 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		description: "將數字轉為中文數字字串",
 		direction: EnumConvertDirection.num2zh,
 	},
+	// ── Normalize Num ──
+	{
+		label: "$(number) 圈圈數字 → 阿拉伯數字",
+		description: "①②③ → 123",
+		direction: EnumConvertDirection.circle2num,
+	},
+	{
+		label: "$(number) 羅馬數字 → 阿拉伯數字",
+		description: "ⅠⅡⅢ → 123",
+		direction: EnumConvertDirection.roman2num,
+	},
+	{
+		label: "$(number) 所有特殊數字 → 阿拉伯數字",
+		description: "圈圈 + 羅馬數字一次性轉換",
+		direction: EnumConvertDirection.str2num_all,
+	},
 ];
 
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
@@ -148,8 +164,11 @@ const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.toHalfWidth]: "全→半",
 	[EnumConvertDirection.toHalfEnglish]: "全英→半英",
 	[EnumConvertDirection.toHalfNumber]: "全數→半數",
-	[EnumConvertDirection.zh2num]: "中數→阿數",
-	[EnumConvertDirection.num2zh]: "阿數→中數",
+	[EnumConvertDirection.zh2num]: "中數→123",
+	[EnumConvertDirection.num2zh]: "123→中數",
+	[EnumConvertDirection.circle2num]: "圈數→123",
+	[EnumConvertDirection.roman2num]: "羅馬→123",
+	[EnumConvertDirection.str2num_all]: "特殊→123",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
@@ -309,6 +328,18 @@ export function activate(context: vscode.ExtensionContext): void {
 		"vscode-cjk-conv.num2zh",
 		() => executeConversion(EnumConvertDirection.num2zh),
 	);
+	const circle2numCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.circle2num",
+		() => executeConversion(EnumConvertDirection.circle2num),
+	);
+	const roman2numCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.roman2num",
+		() => executeConversion(EnumConvertDirection.roman2num),
+	);
+	const str2numAllCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.str2num_all",
+		() => executeConversion(EnumConvertDirection.str2num_all),
+	);
 
 	// 將所有 disposables 加入 subscriptions
 	context.subscriptions.push(
@@ -333,6 +364,9 @@ export function activate(context: vscode.ExtensionContext): void {
 		toHalfNumberCmd,
 		zh2numCmd,
 		num2zhCmd,
+		circle2numCmd,
+		roman2numCmd,
+		str2numAllCmd,
 	);
 }
 

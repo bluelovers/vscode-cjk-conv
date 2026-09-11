@@ -29,6 +29,9 @@ importers:
       chinese-parseint2:
         specifier: ^2.0.6
         version: 2.0.6
+      normalize-num:
+        specifier: ^1.0.16
+        version: 1.0.16
       uni-string:
         specifier: ^2.0.7
         version: 2.0.7
@@ -270,6 +273,10 @@ packages:
     resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
     engines: {node: '>=0.10.0'}
 
+  deromanize@1.0.0:
+    resolution: {integrity: sha512-D+dozYRQOZWCighw0+vsfBDbpXEpSUnMUcJfm59SfHF+dh5g9qiAVApCMeNWdhCG+L1cxO98mNp3y2wlS8Bg7g==}
+    engines: {node: '>=0.10.0'}
+
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
@@ -297,6 +304,12 @@ packages:
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
+
+  normalize-num@1.0.16:
+    resolution: {integrity: sha512-0ZL8Uhl2JSVx45FjXnfcfFKS2vB2/ROI/+A48ew4/obkR1FApNAFLtL92PNC8lDod3zK0uJGawfQOnStIPg5YA==}
+
+  num-is-roman@1.1.9:
+    resolution: {integrity: sha512-ppSIAARaFOayKA1xqHBrxusWWawbI9QNMjEGmTahWf7osTGiAnvYzmmriTjBcNSN53jZxB4zes2E/i/uh6FyBQ==}
 
   regexp-helper-core@2.0.13:
     resolution: {integrity: sha512-hvCWJLOoydeT3fu1JRwh2eCOLiRw/++hDgpdBQMKc4i0No1I39Td7J/81iJXa+OVSZvn5b7OfyJVtS9zZM9fdw==}
@@ -565,6 +578,8 @@ snapshots:
 
   deepmerge@4.3.1: {}
 
+  deromanize@1.0.0: {}
+
   diff@9.0.0: {}
 
   env-bool@2.0.3: {}
@@ -582,6 +597,14 @@ snapshots:
   luxon@3.7.2: {}
 
   ms@2.1.3: {}
+
+  normalize-num@1.0.16:
+    dependencies:
+      deromanize: 1.0.0
+      num-is-roman: 1.1.9
+      tslib: 2.8.1
+
+  num-is-roman@1.1.9: {}
 
   regexp-helper-core@2.0.13: {}
 

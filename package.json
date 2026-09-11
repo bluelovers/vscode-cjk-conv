@@ -135,6 +135,18 @@
       {
         "command": "vscode-cjk-conv.num2zh",
         "title": "數字: 阿拉伯數字 → 漢字數字"
+      },
+      {
+        "command": "vscode-cjk-conv.circle2num",
+        "title": "數字: 圈圈數字 → 阿拉伯數字"
+      },
+      {
+        "command": "vscode-cjk-conv.roman2num",
+        "title": "數字: 羅馬數字 → 阿拉伯數字"
+      },
+      {
+        "command": "vscode-cjk-conv.str2num_all",
+        "title": "數字: 所有特殊數字 → 阿拉伯數字"
       }
     ],
     "configuration": {
@@ -324,6 +336,21 @@
           "command": "vscode-cjk-conv.num2zh",
           "group": "vscode-cjk-conv.210_parseint",
           "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.circle2num",
+          "group": "vscode-cjk-conv.220_normalize",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.roman2num",
+          "group": "vscode-cjk-conv.220_normalize",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.str2num_all",
+          "group": "vscode-cjk-conv.220_normalize",
+          "when": "editorHasSelection"
         }
       ],
       "editor/title": [
@@ -372,6 +399,7 @@
     "@novel-segment/pretty-diff": "^1.0.28",
     "array-hyper-unique": "^2.1.8",
     "chinese-parseint2": "^2.0.6",
+    "normalize-num": "^1.0.16",
     "uni-string": "^2.0.7"
   },
   "devDependencies": {
