@@ -8,18 +8,27 @@ importers:
 
   .:
     dependencies:
+      '@lazy-cjk/fullhalf':
+        specifier: ^1.0.1
+        version: 1.0.1
       '@lazy-cjk/jp-table-convert':
         specifier: ^1.0.55
         version: 1.0.55
       '@lazy-cjk/zh-convert':
         specifier: ^1.0.58
         version: 1.0.58
+      '@lazy-cjk/zh2num':
+        specifier: ^1.0.2
+        version: 1.0.2(ts-toolbelt@9.6.0)
       '@novel-segment/pretty-diff':
         specifier: ^1.0.28
         version: 1.0.28(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
       array-hyper-unique:
         specifier: ^2.1.8
         version: 2.1.8
+      chinese-parseint2:
+        specifier: ^2.0.6
+        version: 2.0.6
       uni-string:
         specifier: ^2.0.7
         version: 2.0.7
@@ -42,6 +51,18 @@ packages:
   '@lazy-array/util-unique@1.0.7':
     resolution: {integrity: sha512-Qd3yR/Zpd+r7XvyTTjS11U2cNr5xLKttBlC2O2bMpugbxPK9vNE/Wo1zIQc59cIK9ksygCJB2PJZ2TrOjvS9Mw==}
 
+  '@lazy-cjk/fullhalf-char-code@1.0.1':
+    resolution: {integrity: sha512-PvQqO22KAZ0RdmctE/CVDwYUCJRpPh7El05tAAw0Rpbv6jwT7ry3LdA1ZP4n9D+Rn90vmyHWuyI9RHxASJAi3Q==}
+
+  '@lazy-cjk/fullhalf-data@1.0.1':
+    resolution: {integrity: sha512-3LSLcX/orvQUTfsBCMJk7RpKCzmfxIJN8NGPiZuvw1oRQAlg3BgXKlD3Db9PsghxT5VNamAIqfWsKKLPu0JLnw==}
+
+  '@lazy-cjk/fullhalf@1.0.1':
+    resolution: {integrity: sha512-c3yB9u2K1SV+tTpGOWog/vF+f1J+/rWl0fvQUYYvCNJFmFn0esXDZ8zq9S1v2XzhNuZ/hJUzTeLMzq+q9+KqNw==}
+
+  '@lazy-cjk/japanese@1.2.39':
+    resolution: {integrity: sha512-+Bjf1Wvre7LCSbNkRWJg/hoTYhcd2RAlg+Lg6fqAFIA3m3wCzqxj3wXi9VKXy08U5gnULIdgZvfawIxI++pcPA==}
+
   '@lazy-cjk/jp-table-comparison@1.0.35':
     resolution: {integrity: sha512-KJruA+Pt5zCb5UHDzGxljvc2Dg0xMVklmG2o5AvgoQoeRRNJ1gZB0dABEe4tXUk+EMVHy/ClkVXO2YRy0qcG9g==}
 
@@ -53,6 +74,9 @@ packages:
 
   '@lazy-cjk/zh-convert@1.0.58':
     resolution: {integrity: sha512-q3mmZLGr8SwKHJUqdK91pW14vF2Byf7Z4ngrG6jpcZ5I9X4R2vEvcHm5W2RNZFLJUkCQRF/ByJKAG3aGe0HgJQ==}
+
+  '@lazy-cjk/zh2num@1.0.2':
+    resolution: {integrity: sha512-fKxPKWZ/eNYqDBtBYkPxzuFgJW36U77Djw6HS6fK61mylcVwC5lo/8jsnWcG5H0ubSK8HBeRp7wSsPchzXOA/Q==}
 
   '@novel-segment/pretty-diff@1.0.28':
     resolution: {integrity: sha512-a6XA/3UGX2cOs/a35UA/Cq42qFp1pdEqt0/thyZlPU90hWNJesicGNhh6UagECJJTGTTIzkAsAjidL/P+W9Lzg==}
@@ -202,9 +226,15 @@ packages:
   array-hyper-unique@2.1.8:
     resolution: {integrity: sha512-HbOTmCsWMvj5CLsepiPC0sjsSYu8/YPcmKsrvStkLaHrIUUAo0L6xZxM5NabzxKgB9QN4O/2ScDUzrC1js0S5g==}
 
+  big.js@7.0.1:
+    resolution: {integrity: sha512-iFgV784tD8kq4ccF1xtNMZnXeZzVuXWWM+ERFzKQjv+A5G9HC8CY3DuV45vgzFFcW+u2tIvmF95+AzWgs6BjCg==}
+
   chalk@2.4.2:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
     engines: {node: '>=4'}
+
+  chinese-parseint2@2.0.6:
+    resolution: {integrity: sha512-OZNUZHJ29I4HLj1sz2m41vO2gk1xxZridWc3YW2FB6y7Mda6Si3fpPzcAFA5vst0ZQBDbBxIJxioK/FV7zrp/A==}
 
   class-proxy@2.0.0:
     resolution: {integrity: sha512-BDQfDF/EThTivmMgaEpiwToj20nDzpXoverANmY7aJyTe2z4ss8ZRlFnWFkJqcMli9HvNDzO1+getFeoED/xZg==}
@@ -235,6 +265,10 @@ packages:
   deep-eql@4.0.0:
     resolution: {integrity: sha512-GxJC5MOg2KyQlv6WiUF/VAnMj4MWnYiXo4oLgeptOELVoknyErb4Z8+5F/IM/K4g9/80YzzatxmWcyRwUseH0A==}
     engines: {node: '>=6'}
+
+  deepmerge@4.3.1:
+    resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
+    engines: {node: '>=0.10.0'}
 
   diff@9.0.0:
     resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
@@ -326,6 +360,26 @@ snapshots:
 
   '@lazy-array/util-unique@1.0.7': {}
 
+  '@lazy-cjk/fullhalf-char-code@1.0.1': {}
+
+  '@lazy-cjk/fullhalf-data@1.0.1': {}
+
+  '@lazy-cjk/fullhalf@1.0.1':
+    dependencies:
+      '@lazy-cjk/fullhalf-char-code': 1.0.1
+      '@lazy-cjk/fullhalf-data': 1.0.1
+      deepmerge: 4.3.1
+      uni-string: 2.0.7
+
+  '@lazy-cjk/japanese@1.2.39(ts-toolbelt@9.6.0)':
+    dependencies:
+      big.js: 7.0.1
+      lodash: 4.18.1
+      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
+
   '@lazy-cjk/jp-table-comparison@1.0.35':
     dependencies:
       array-hyper-unique: 2.1.8
@@ -350,6 +404,13 @@ snapshots:
       regexp-helper: 1.0.46
       tslib: 2.8.1
       uni-string: 2.0.7
+
+  '@lazy-cjk/zh2num@1.0.2(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@lazy-cjk/japanese': 1.2.39(ts-toolbelt@9.6.0)
+      chinese-parseint2: 2.0.6
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   '@novel-segment/pretty-diff@1.0.28(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)':
     dependencies:
@@ -454,11 +515,15 @@ snapshots:
       deep-eql: 4.0.0
       lodash: 4.18.1
 
+  big.js@7.0.1: {}
+
   chalk@2.4.2:
     dependencies:
       ansi-styles: 3.2.1
       escape-string-regexp: 1.0.5
       supports-color: 5.5.0
+
+  chinese-parseint2@2.0.6: {}
 
   class-proxy@2.0.0: {}
 
@@ -497,6 +562,8 @@ snapshots:
   deep-eql@4.0.0:
     dependencies:
       type-detect: 4.1.0
+
+  deepmerge@4.3.1: {}
 
   diff@9.0.0: {}
 
