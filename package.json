@@ -1,13 +1,21 @@
 {
   "name": "vscode-cjk-conv",
-  "displayName": "CJK Converter - 簡繁中文轉換",
+  "displayName": "CJK Converter - 中文漢字轉換",
   "version": "0.1.0",
-  "description": "在編輯器中快速將選取文字在簡體中文與繁體中文之間互相轉換",
+  "description": "在編輯器中快速將選取文字在CJK漢字之間互相轉換",
   "categories": [
     "Other"
   ],
+  "license": "CC-BY-NC-SA-4.0",
   "publisher": "bluelovers",
   "main": "./out/extension.js",
+  "files": [
+    "out/**/*",
+    "out/*",
+    "assets/icon.png",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "pretest": "node --run test:tsc",
     "test": "echo test",
@@ -18,9 +26,7 @@
     "version:bump:minor": "node --run version:bump -- --bump minor",
     "version:bump:patch": "node --run version:bump -- --bump patch",
     "version:bump:prerelease": "node --run version:bump -- --bump prerelease",
-    "prepublishOnly": "pnpm run version:bump",
-    "publish": "pnpm run version:bump && node --run vscode:publish && node --run vscode:package",
-    "publish:vscode": "node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package",
+    "publish:vscode": "pnpm run version:bump && node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package",
     "postpublish": "node --run postpublish:changelog && node --run postpublish:git:commit && node --run postpublish:git:tag && node --run postpublish:git:push",
     "postpublish:changelog": "dotenv --override -- ynpx --quiet @yarn-tool/changelog && git add ./CHANGELOG.md",
     "postpublish:git:commit": "git add ./test/__file_snapshots__ & git commit -m \"chore(release): publish\" . & echo postpublish:git:commit",
@@ -28,10 +34,11 @@
     "postpublish:git:tag": "dotenv --override -- ynpx --quiet @yarn-tool/tag",
     "postpublishOnly": "echo postpublishOnly",
     "compile": "dotenv --override -- tsc -p ./ && echo compile done",
-    "package": "dotenv --override -- pnpm vsce package",
+    "package": "dotenv --override -- vsce package --no-dependencies",
+    "esbuild-base": "pnpm dlx esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
     "sort-package-json": "yarn-tool sort",
-    "vscode:prepublish": "node --run compile",
-    "vscode:publish": "dotenv --override -- pnpm vsce publish",
+    "vscode:prepublish": "node --run esbuild-base -- --minify",
+    "vscode:publish": "dotenv --override -- pnpm vsce publish --no-dependencies",
     "vscode:package": "node --run package"
   },
   "contributes": {
@@ -281,5 +288,10 @@
   },
   "engines": {
     "vscode": "^1.85.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
   }
 }
