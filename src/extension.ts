@@ -85,6 +85,48 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		description: "詞組級轉換 (Phrase T→S)",
 		direction: EnumConvertDirection.PhraseT2S,
 	},
+	// ── Full/Half Width ──
+	{
+		label: "$(symbol-number) 半形 → 全形",
+		description: "全形半形轉換：所有半形字元轉全形",
+		direction: EnumConvertDirection.toFullWidth,
+	},
+	{
+		label: "$(symbol-number) 半形英文 → 全形英文",
+		description: "全形半形轉換：半形英文字母轉全形",
+		direction: EnumConvertDirection.toFullEnglish,
+	},
+	{
+		label: "$(symbol-number) 半形數字 → 全形數字",
+		description: "全形半形轉換：半形數字轉全形",
+		direction: EnumConvertDirection.toFullNumber,
+	},
+	{
+		label: "$(symbol-number) 全形 → 半形",
+		description: "全形半形轉換：所有全形字元轉半形",
+		direction: EnumConvertDirection.toHalfWidth,
+	},
+	{
+		label: "$(symbol-number) 全形英文 → 半形英文",
+		description: "全形半形轉換：全形英文字母轉半形",
+		direction: EnumConvertDirection.toHalfEnglish,
+	},
+	{
+		label: "$(symbol-number) 全形數字 → 半形數字",
+		description: "全形半形轉換：全形數字轉半形",
+		direction: EnumConvertDirection.toHalfNumber,
+	},
+	// ── Chinese Number ──
+	{
+		label: "$(list-ordered) 中文數字 → 阿拉伯數字",
+		description: "將中文數字字串轉為阿拉伯數字",
+		direction: EnumConvertDirection.zh2num,
+	},
+	{
+		label: "$(list-ordered) 阿拉伯數字 → 中文數字",
+		description: "將數字轉為中文數字字串",
+		direction: EnumConvertDirection.num2zh,
+	},
 ];
 
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
@@ -100,6 +142,14 @@ const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.zh2jp_unsafe]: "中→日(unsafe)",
 	[EnumConvertDirection.PhraseS2T]: "詞簡→繁",
 	[EnumConvertDirection.PhraseT2S]: "詞繁→簡",
+	[EnumConvertDirection.toFullWidth]: "半→全",
+	[EnumConvertDirection.toFullEnglish]: "半英→全英",
+	[EnumConvertDirection.toFullNumber]: "半數→全數",
+	[EnumConvertDirection.toHalfWidth]: "全→半",
+	[EnumConvertDirection.toHalfEnglish]: "全英→半英",
+	[EnumConvertDirection.toHalfNumber]: "全數→半數",
+	[EnumConvertDirection.zh2num]: "中數→阿數",
+	[EnumConvertDirection.num2zh]: "阿數→中數",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
@@ -227,6 +277,38 @@ export function activate(context: vscode.ExtensionContext): void {
 		"vscode-cjk-conv.t2sPhrase",
 		() => executeConversion(EnumConvertDirection.PhraseT2S),
 	);
+	const toFullWidthCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toFullWidth",
+		() => executeConversion(EnumConvertDirection.toFullWidth),
+	);
+	const toFullEnglishCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toFullEnglish",
+		() => executeConversion(EnumConvertDirection.toFullEnglish),
+	);
+	const toFullNumberCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toFullNumber",
+		() => executeConversion(EnumConvertDirection.toFullNumber),
+	);
+	const toHalfWidthCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toHalfWidth",
+		() => executeConversion(EnumConvertDirection.toHalfWidth),
+	);
+	const toHalfEnglishCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toHalfEnglish",
+		() => executeConversion(EnumConvertDirection.toHalfEnglish),
+	);
+	const toHalfNumberCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.toHalfNumber",
+		() => executeConversion(EnumConvertDirection.toHalfNumber),
+	);
+	const zh2numCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.zh2num",
+		() => executeConversion(EnumConvertDirection.zh2num),
+	);
+	const num2zhCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.num2zh",
+		() => executeConversion(EnumConvertDirection.num2zh),
+	);
 
 	// 將所有 disposables 加入 subscriptions
 	context.subscriptions.push(
@@ -243,6 +325,14 @@ export function activate(context: vscode.ExtensionContext): void {
 		unsafeZh2JpCmd,
 		s2tPhraseCmd,
 		t2sPhraseCmd,
+		toFullWidthCmd,
+		toFullEnglishCmd,
+		toFullNumberCmd,
+		toHalfWidthCmd,
+		toHalfEnglishCmd,
+		toHalfNumberCmd,
+		zh2numCmd,
+		num2zhCmd,
 	);
 }
 

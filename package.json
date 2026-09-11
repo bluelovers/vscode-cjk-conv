@@ -28,13 +28,13 @@
     "pretest": "node --run test:tsc",
     "test": "echo test",
     "test:tsc": "dotenv --override -- tsc --noEmit -p ./ & echo type check done",
-    "build": "node --run compile",
+    "build": "node --run esbuild-base",
     "version:bump": "dotenv --override -- yarn-tool version",
     "version:bump:major": "node --run version:bump -- --bump major",
     "version:bump:minor": "node --run version:bump -- --bump minor",
     "version:bump:patch": "node --run version:bump -- --bump patch",
     "version:bump:prerelease": "node --run version:bump -- --bump prerelease",
-    "publish:vscode": "pnpm run version:bump && node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package && node --run vscode:postpublish",
+    "publish:vscode": "pnpm run version:bump && node --run vscode:prepublish && node --run vscode:publish && node --run vscode:package && node --run postpublish",
     "postpublish": "node --run postpublish:changelog && node --run postpublish:git:commit && node --run postpublish:git:tag && node --run postpublish:git:push",
     "postpublish:changelog": "ynpx --quiet @yarn-tool/changelog && git add ./CHANGELOG.md",
     "postpublish:git:commit": "git add ./test/__file_snapshots__ & git commit -m \"chore(release): publish\" . & echo postpublish:git:commit",
@@ -47,7 +47,6 @@
     "sort-package-json": "yarn-tool sort",
     "vscode:prepublish": "node --run esbuild-base -- --minify",
     "vscode:publish": "dotenv --override -- pnpm vsce publish --no-dependencies",
-    "vscode:postpublish": "node --run postpublish",
     "vscode:package": "node --run package"
   },
   "contributes": {
@@ -104,6 +103,38 @@
       {
         "command": "vscode-cjk-conv.t2sPhrase",
         "title": "CJK: 詞組繁轉簡"
+      },
+      {
+        "command": "vscode-cjk-conv.toFullWidth",
+        "title": "文字: 半形 → 全形"
+      },
+      {
+        "command": "vscode-cjk-conv.toFullEnglish",
+        "title": "文字: 半形英文 → 全形英文"
+      },
+      {
+        "command": "vscode-cjk-conv.toFullNumber",
+        "title": "文字: 半形數字 → 全形數字"
+      },
+      {
+        "command": "vscode-cjk-conv.toHalfWidth",
+        "title": "文字: 全形 → 半形"
+      },
+      {
+        "command": "vscode-cjk-conv.toHalfEnglish",
+        "title": "文字: 全形英文 → 半形英文"
+      },
+      {
+        "command": "vscode-cjk-conv.toHalfNumber",
+        "title": "文字: 全形數字 → 半形數字"
+      },
+      {
+        "command": "vscode-cjk-conv.zh2num",
+        "title": "數字: 漢字數字 → 阿拉伯數字"
+      },
+      {
+        "command": "vscode-cjk-conv.num2zh",
+        "title": "數字: 阿拉伯數字 → 漢字數字"
       }
     ],
     "configuration": {
@@ -174,6 +205,11 @@
         {
           "submenu": "vscode-cjk-conv.100_segment",
           "group": "vscode-cjk-conv.100_segment",
+          "when": "editorHasSelection"
+        },
+        {
+          "submenu": "vscode-cjk-conv.200_text",
+          "group": "vscode-cjk-conv.200_text",
           "when": "editorHasSelection"
         },
         {
@@ -248,6 +284,48 @@
           "when": "editorHasSelection"
         }
       ],
+      "vscode-cjk-conv.200_text": [
+        {
+          "command": "vscode-cjk-conv.toFullWidth",
+          "group": "vscode-cjk-conv.200_toFull",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.toFullEnglish",
+          "group": "vscode-cjk-conv.200_toFull",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.toFullNumber",
+          "group": "vscode-cjk-conv.200_toFull",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.toHalfWidth",
+          "group": "vscode-cjk-conv.200_toHalf",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.toHalfEnglish",
+          "group": "vscode-cjk-conv.200_toHalf",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.toHalfNumber",
+          "group": "vscode-cjk-conv.200_toHalf",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.zh2num",
+          "group": "vscode-cjk-conv.210_parseint",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.num2zh",
+          "group": "vscode-cjk-conv.210_parseint",
+          "when": "editorHasSelection"
+        }
+      ],
       "editor/title": [
         {
           "command": "vscode-cjk-conv.900_quickpick",
@@ -279,14 +357,21 @@
       {
         "id": "vscode-cjk-conv.100_segment",
         "label": "詞組級轉換"
+      },
+      {
+        "id": "vscode-cjk-conv.200_text",
+        "label": "文字工具"
       }
     ]
   },
   "dependencies": {
+    "@lazy-cjk/fullhalf": "^1.0.1",
     "@lazy-cjk/jp-table-convert": "^1.0.55",
     "@lazy-cjk/zh-convert": "^1.0.58",
+    "@lazy-cjk/zh2num": "^1.0.2",
     "@novel-segment/pretty-diff": "^1.0.28",
     "array-hyper-unique": "^2.1.8",
+    "chinese-parseint2": "^2.0.6",
     "uni-string": "^2.0.7"
   },
   "devDependencies": {

@@ -11,6 +11,16 @@
 import { cn2tw_min, tw2cn_min } from '@lazy-cjk/zh-convert/min';
 import { cn2tw, tw2cn } from '@lazy-cjk/zh-convert';
 import { jp2zhs, jp2zht, zh2jp } from '@lazy-cjk/jp-table-convert';
+import {
+	toFullWidth,
+	toFullEnglish,
+	toFullNumber,
+
+	toHalfWidth,
+	toHalfEnglish,
+	toHalfNumber,
+} from '@lazy-cjk/fullhalf';
+import { zh2num, num2zh } from '@lazy-cjk/zh2num';
 
 // ── 介面 ──────────────────────────────────────────────
 
@@ -39,6 +49,22 @@ export enum EnumConvertDirection {
 	PhraseS2T = 'phrase-s2t',
 	/** 詞組繁轉簡 */
 	PhraseT2S = 'phrase-t2s',
+	/** 全形 → 半形 */
+	toHalfWidth = 'toHalfWidth',
+	/** 全形英文 → 半形英文 */
+	toHalfEnglish = 'toHalfEnglish',
+	/** 全形數字 → 半形數字 */
+	toHalfNumber = 'toHalfNumber',
+	/** 半形 → 全形 */
+	toFullWidth = 'toFullWidth',
+	/** 半形英文 → 全形英文 */
+	toFullEnglish = 'toFullEnglish',
+	/** 半形數字 → 全形數字 */
+	toFullNumber = 'toFullNumber',
+	/** 中文數字 → 阿拉伯數字 */
+	zh2num = 'zh2num',
+	/** 阿拉伯數字 → 中文數字 */
+	num2zh = 'num2zh',
 }
 
 // ── 轉換實作 ──────────────────────────────────────────
@@ -84,6 +110,26 @@ export function convert(
 			return dummyPhraseS2T(text);
 		case EnumConvertDirection.PhraseT2S:
 			return dummyPhraseT2S(text);
+
+		// ── 全形半形轉換 ──
+		case EnumConvertDirection.toHalfWidth:
+			return toHalfWidth(text);
+		case EnumConvertDirection.toHalfEnglish:
+			return toHalfEnglish(text);
+		case EnumConvertDirection.toHalfNumber:
+			return toHalfNumber(text);
+		case EnumConvertDirection.toFullWidth:
+			return toFullWidth(text);
+		case EnumConvertDirection.toFullEnglish:
+			return toFullEnglish(text);
+		case EnumConvertDirection.toFullNumber:
+			return toFullNumber(text);
+
+		// ── 中文數字轉換 ──
+		case EnumConvertDirection.zh2num:
+			return String(zh2num(text));
+		case EnumConvertDirection.num2zh:
+			return num2zh(text);
 	}
 }
 
