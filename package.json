@@ -147,6 +147,14 @@
       {
         "command": "vscode-cjk-conv.str2num_all",
         "title": "數字: 所有特殊數字 → 阿拉伯數字"
+      },
+      {
+        "command": "vscode-cjk-conv.transliterate",
+        "title": "Slugify: 中文 → 連續拼音"
+      },
+      {
+        "command": "vscode-cjk-conv.slugify",
+        "title": "Slugify: 中文 → 分詞拼音"
       }
     ],
     "configuration": {
@@ -222,6 +230,11 @@
         {
           "submenu": "vscode-cjk-conv.200_text",
           "group": "vscode-cjk-conv.200_text",
+          "when": "editorHasSelection"
+        },
+        {
+          "submenu": "vscode-cjk-conv.300_slugify",
+          "group": "vscode-cjk-conv.300_slugify",
           "when": "editorHasSelection"
         },
         {
@@ -353,6 +366,18 @@
           "when": "editorHasSelection"
         }
       ],
+      "vscode-cjk-conv.300_slugify": [
+        {
+          "command": "vscode-cjk-conv.transliterate",
+          "group": "vscode-cjk-conv.300_slugify",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.slugify",
+          "group": "vscode-cjk-conv.300_slugify",
+          "when": "editorHasSelection"
+        }
+      ],
       "editor/title": [
         {
           "command": "vscode-cjk-conv.900_quickpick",
@@ -388,19 +413,25 @@
       {
         "id": "vscode-cjk-conv.200_text",
         "label": "文字工具"
+      },
+      {
+        "id": "vscode-cjk-conv.300_slugify",
+        "label": "Slugify 拼音"
       }
     ]
   },
   "dependencies": {
     "@lazy-cjk/fullhalf": "^1.0.1",
     "@lazy-cjk/jp-table-convert": "^1.0.55",
+    "@lazy-cjk/slugify": "^1.0.105",
     "@lazy-cjk/zh-convert": "^1.0.58",
     "@lazy-cjk/zh2num": "^1.0.2",
     "@novel-segment/pretty-diff": "^1.0.28",
     "array-hyper-unique": "^2.1.8",
     "chinese-parseint2": "^2.0.6",
     "normalize-num": "^1.0.16",
-    "uni-string": "^2.0.7"
+    "uni-string": "^2.0.7",
+    "unicode": "^14.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

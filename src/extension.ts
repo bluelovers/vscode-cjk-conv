@@ -143,6 +143,17 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		description: "圈圈 + 羅馬數字一次性轉換",
 		direction: EnumConvertDirection.str2num_all,
 	},
+	// ── Slugify ──
+	{
+		label: "$(symbol-letter) 中文 → 連續拼音",
+		description: "你好世界 → nihaoshijie",
+		direction: EnumConvertDirection.transliterate,
+	},
+	{
+		label: "$(symbol-letter) 中文 → 分詞拼音",
+		description: "你好世界 → ni hao shi jie",
+		direction: EnumConvertDirection.slugify,
+	},
 ];
 
 const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
@@ -169,6 +180,8 @@ const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.circle2num]: "圈數→123",
 	[EnumConvertDirection.roman2num]: "羅馬→123",
 	[EnumConvertDirection.str2num_all]: "特殊→123",
+	[EnumConvertDirection.transliterate]: "中→連續拼音",
+	[EnumConvertDirection.slugify]: "中→分詞拼音",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
@@ -340,6 +353,14 @@ export function activate(context: vscode.ExtensionContext): void {
 		"vscode-cjk-conv.str2num_all",
 		() => executeConversion(EnumConvertDirection.str2num_all),
 	);
+	const transliterateCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.transliterate",
+		() => executeConversion(EnumConvertDirection.transliterate),
+	);
+	const slugifyCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.slugify",
+		() => executeConversion(EnumConvertDirection.slugify),
+	);
 
 	// 將所有 disposables 加入 subscriptions
 	context.subscriptions.push(
@@ -367,6 +388,8 @@ export function activate(context: vscode.ExtensionContext): void {
 		circle2numCmd,
 		roman2numCmd,
 		str2numAllCmd,
+		transliterateCmd,
+		slugifyCmd,
 	);
 }
 

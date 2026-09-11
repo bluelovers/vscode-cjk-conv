@@ -22,6 +22,7 @@ import {
 } from '@lazy-cjk/fullhalf';
 import { zh2num, num2zh } from '@lazy-cjk/zh2num';
 import { circle2num, roman2num, str2num } from 'normalize-num';
+import { slugify, transliterate } from '@lazy-cjk/slugify';
 
 // ── 介面 ──────────────────────────────────────────────
 
@@ -72,6 +73,10 @@ export enum EnumConvertDirection {
 	roman2num = 'roman2num',
 	/** 所有特殊數字 → 阿拉伯數字 (circle + roman) */
 	str2num_all = 'str2num_all',
+	/** 中文 → 拼音轉寫 */
+	transliterate = 'transliterate',
+	/** 中文 → URL slug */
+	slugify = 'slugify',
 }
 
 // ── 轉換實作 ──────────────────────────────────────────
@@ -145,6 +150,12 @@ export function convert(
 			return roman2num(text);
 		case EnumConvertDirection.str2num_all:
 			return str2num(text, { all: true });
+
+		// ── slugify：中文轉拼音/slug ──
+		case EnumConvertDirection.transliterate:
+			return transliterate(text);
+		case EnumConvertDirection.slugify:
+			return slugify(text);
 	}
 }
 
