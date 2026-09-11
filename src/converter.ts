@@ -8,24 +8,24 @@
  * 不安全模式 (unsafe)：使用更完整的字元對應表，可能產生多義字轉換。
  */
 
-import { cn2tw_min, tw2cn_min } from "@lazy-cjk/zh-convert/min";
-import { cn2tw, tw2cn } from "@lazy-cjk/zh-convert";
+import { cn2tw_min, tw2cn_min } from '@lazy-cjk/zh-convert/min';
+import { cn2tw, tw2cn } from '@lazy-cjk/zh-convert';
 
 // ── 介面 ──────────────────────────────────────────────
 
 export enum EnumConvertDirection {
 	/** 字元簡轉繁 (safe) */
-	SafeCharS2T = "safe-char-s2t",
+	SafeCharS2T = 'safe-char-s2t',
 	/** 字元繁轉簡 (safe) */
-	SafeCharT2S = "safe-char-t2s",
+	SafeCharT2S = 'safe-char-t2s',
 	/** 字元簡轉繁 (unsafe) — 更完整但可能誤轉 */
-	UnsafeCharS2T = "unsafe-char-s2t",
+	UnsafeCharS2T = 'unsafe-char-s2t',
 	/** 字元繁轉簡 (unsafe) — 更完整但可能誤轉 */
-	UnsafeCharT2S = "unsafe-char-t2s",
+	UnsafeCharT2S = 'unsafe-char-t2s',
 	/** 詞組簡轉繁 */
-	PhraseS2T = "phrase-s2t",
+	PhraseS2T = 'phrase-s2t',
 	/** 詞組繁轉簡 */
-	PhraseT2S = "phrase-t2s",
+	PhraseT2S = 'phrase-t2s',
 }
 
 // ── 轉換實作 ──────────────────────────────────────────
