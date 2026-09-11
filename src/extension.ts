@@ -159,7 +159,7 @@ async function executeConversion(
 export function activate(context: vscode.ExtensionContext): void {
 	// 1) Quick Pick 選單命令
 	const menuCmd = vscode.commands.registerCommand(
-		"cjkConv.menu",
+		"vscode-cjk-conv.menu",
 		async () => {
 			const editor = vscode.window.activeTextEditor;
 			if (!editor || editor.selection.isEmpty) {
@@ -184,47 +184,47 @@ export function activate(context: vscode.ExtensionContext): void {
 	);
 
 	// 2) 直接轉換命令（右鍵選單 + keyboard shortcut）
-	const safeS2tCmd = vscode.commands.registerCommand("cjkConv.safeS2t", () =>
+	const safeS2tCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeS2t", () =>
 		executeConversion(EnumConvertDirection.SafeCharS2T),
 	);
-	const safeT2sCmd = vscode.commands.registerCommand("cjkConv.safeT2s", () =>
+	const safeT2sCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeT2s", () =>
 		executeConversion(EnumConvertDirection.SafeCharT2S),
 	);
-	const safeJp2ZhtCmd = vscode.commands.registerCommand("cjkConv.safeJp2Zht", () =>
+	const safeJp2ZhtCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeJp2Zht", () =>
 		executeConversion(EnumConvertDirection.SafeJp2Zht),
 	);
-	const safeJp2ZhsCmd = vscode.commands.registerCommand("cjkConv.safeJp2Zhs", () =>
+	const safeJp2ZhsCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeJp2Zhs", () =>
 		executeConversion(EnumConvertDirection.SafeJp2Zhs),
 	);
-	const safeZh2JpCmd = vscode.commands.registerCommand("cjkConv.safeZh2Jp", () =>
+	const safeZh2JpCmd = vscode.commands.registerCommand("vscode-cjk-conv.safeZh2Jp", () =>
 		executeConversion(EnumConvertDirection.SafeZh2Jp),
 	);
 	const unsafeS2tCmd = vscode.commands.registerCommand(
-		"cjkConv.unsafeS2t",
+		"vscode-cjk-conv.unsafeS2t",
 		() => executeConversion(EnumConvertDirection.UnsafeCharS2T),
 	);
 	const unsafeT2sCmd = vscode.commands.registerCommand(
-		"cjkConv.unsafeT2s",
+		"vscode-cjk-conv.unsafeT2s",
 		() => executeConversion(EnumConvertDirection.UnsafeCharT2S),
 	);
 	const unsafeJp2ZhtCmd = vscode.commands.registerCommand(
-		"cjkConv.unsafeJp2Zht",
+		"vscode-cjk-conv.unsafeJp2Zht",
 		() => executeConversion(EnumConvertDirection.UnsafeJp2Zht),
 	);
 	const unsafeJp2ZhsCmd = vscode.commands.registerCommand(
-		"cjkConv.unsafeJp2Zhs",
+		"vscode-cjk-conv.unsafeJp2Zhs",
 		() => executeConversion(EnumConvertDirection.UnsafeJp2Zhs),
 	);
 	const unsafeZh2JpCmd = vscode.commands.registerCommand(
-		"cjkConv.unsafeZh2Jp",
+		"vscode-cjk-conv.unsafeZh2Jp",
 		() => executeConversion(EnumConvertDirection.UnsafeZh2Jp),
 	);
 	const s2tPhraseCmd = vscode.commands.registerCommand(
-		"cjkConv.s2tPhrase",
+		"vscode-cjk-conv.s2tPhrase",
 		() => executeConversion(EnumConvertDirection.PhraseS2T),
 	);
 	const t2sPhraseCmd = vscode.commands.registerCommand(
-		"cjkConv.t2sPhrase",
+		"vscode-cjk-conv.t2sPhrase",
 		() => executeConversion(EnumConvertDirection.PhraseT2S),
 	);
 

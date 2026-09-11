@@ -72,6 +72,7 @@ export function diff_log(src_text: string, new_text: string): string
 		if (src_arr[i] != s)
 		{
 			let color = 'green';
+			// @ts-ignore
 			let t = console[color].chalk(s);
 			a.push(t);
 		}
@@ -81,7 +82,7 @@ export function diff_log(src_text: string, new_text: string): string
 		}
 
 		return a
-	}, []);
+	}, [] as string[]);
 
 	/*
 	let diff = jsdiff.diffChars(src_text, new_text);

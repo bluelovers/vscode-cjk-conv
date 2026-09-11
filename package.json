@@ -9,6 +9,9 @@
   "publisher": "bluelovers",
   "main": "./out/extension.js",
   "scripts": {
+    "pretest": "node --run test:tsc",
+    "test": "echo test",
+    "test:tsc": "dotenv --override -- tsc --noEmit -p ./ & echo type check done",
     "build": "node --run compile",
     "version:bump": "dotenv --override -- yarn-tool version",
     "version:bump:major": "node --run version:bump -- --bump major",
@@ -34,63 +37,63 @@
   "contributes": {
     "commands": [
       {
-        "command": "cjkConv.menu",
+        "command": "vscode-cjk-conv.menu",
         "title": "CJK 簡繁轉換...",
         "icon": "$(replace)"
       },
       {
-        "command": "cjkConv.safeS2t",
-        "title": "CJK: 簡體 → 繁體"
+        "command": "vscode-cjk-conv.safeS2t",
+        "title": "ZH: 簡體 → 繁體"
       },
       {
-        "command": "cjkConv.safeT2s",
-        "title": "CJK: 繁體 → 簡體"
+        "command": "vscode-cjk-conv.safeT2s",
+        "title": "ZH: 繁體 → 簡體"
       },
       {
-        "command": "cjkConv.safeJp2Zht",
+        "command": "vscode-cjk-conv.safeJp2Zht",
         "title": "JP: 日文 → 繁體中文"
       },
       {
-        "command": "cjkConv.safeJp2Zhs",
+        "command": "vscode-cjk-conv.safeJp2Zhs",
         "title": "JP: 日文 → 簡體中文"
       },
       {
-        "command": "cjkConv.safeZh2Jp",
+        "command": "vscode-cjk-conv.safeZh2Jp",
         "title": "JP: 中文 → 日文"
       },
       {
-        "command": "cjkConv.unsafeS2t",
-        "title": "CJK: 簡體 → 繁體 (unsafe)"
+        "command": "vscode-cjk-conv.unsafeS2t",
+        "title": "ZH: 簡體 → 繁體 (unsafe)"
       },
       {
-        "command": "cjkConv.unsafeT2s",
-        "title": "CJK: 繁體 → 簡體 (unsafe)"
+        "command": "vscode-cjk-conv.unsafeT2s",
+        "title": "ZH: 繁體 → 簡體 (unsafe)"
       },
       {
-        "command": "cjkConv.unsafeJp2Zht",
+        "command": "vscode-cjk-conv.unsafeJp2Zht",
         "title": "JP: 日文 → 繁體中文 (unsafe)"
       },
       {
-        "command": "cjkConv.unsafeJp2Zhs",
+        "command": "vscode-cjk-conv.unsafeJp2Zhs",
         "title": "JP: 日文 → 簡體中文 (unsafe)"
       },
       {
-        "command": "cjkConv.unsafeZh2Jp",
+        "command": "vscode-cjk-conv.unsafeZh2Jp",
         "title": "JP: 中文 → 日文 (unsafe)"
       },
       {
-        "command": "cjkConv.s2tPhrase",
+        "command": "vscode-cjk-conv.s2tPhrase",
         "title": "CJK: 詞組簡轉繁"
       },
       {
-        "command": "cjkConv.t2sPhrase",
+        "command": "vscode-cjk-conv.t2sPhrase",
         "title": "CJK: 詞組繁轉簡"
       }
     ],
     "configuration": {
       "title": "CJK Converter",
       "properties": {
-        "cjkConv.defaultDirection": {
+        "vscode-cjk-conv.defaultDirection": {
           "type": "string",
           "enum": [
             "s2t",
@@ -103,31 +106,31 @@
     },
     "keybindings": [
       {
-        "command": "cjkConv.menu",
+        "command": "vscode-cjk-conv.menu",
         "key": "ctrl+shift+c",
         "mac": "cmd+shift+c",
         "when": "editorTextFocus && editorHasSelection"
       },
       {
-        "command": "cjkConv.safeS2t",
+        "command": "vscode-cjk-conv.safeS2t",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "cjkConv.safeT2s",
+        "command": "vscode-cjk-conv.safeT2s",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "scmInputBoxFocus"
       },
       {
-        "command": "cjkConv.safeS2t",
+        "command": "vscode-cjk-conv.safeS2t",
         "key": "ctrl+shift+alt+t",
         "mac": "cmd+shift+alt+t",
         "when": "searchInputBoxFocus"
       },
       {
-        "command": "cjkConv.safeT2s",
+        "command": "vscode-cjk-conv.safeT2s",
         "key": "ctrl+shift+alt+s",
         "mac": "cmd+shift+alt+s",
         "when": "searchInputBoxFocus"
@@ -136,116 +139,109 @@
     "menus": {
       "editor/context": [
         {
-          "submenu": "cjkConv.menu",
+          "submenu": "vscode-cjk-conv.menu",
           "when": "editorHasSelection",
-          "group": "1_cjkConv@1"
+          "group": "vscode-cjk-conv"
         }
       ],
-      "cjkConv.menu": [
+      "vscode-cjk-conv.menu": [
         {
-          "submenu": "cjkConv.safeConversion",
-          "group": "1_cjkConv.safe@1",
+          "submenu": "vscode-cjk-conv.safeConversion",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "submenu": "cjkConv.jpConversion",
-          "group": "2_cjkConv.jp@1",
+          "submenu": "vscode-cjk-conv.jpConversion",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "submenu": "cjkConv.unsafeConversion",
-          "group": "-1_cjkConv.unsafe@1",
+          "submenu": "vscode-cjk-conv.phraseConversion",
+          "group": "phrase",
           "when": "editorHasSelection"
         },
         {
-          "submenu": "cjkConv.phraseConversion",
-          "group": "4_cjkConv.phrase@1",
-          "when": "editorHasSelection"
-        },
-        {
-          "command": "cjkConv.menu",
-          "group": "5_cjkConv.quickpick@1",
+          "command": "vscode-cjk-conv.menu",
+          "group": "quickpick",
           "when": "editorHasSelection"
         }
       ],
-      "cjkConv.safeConversion": [
+      "vscode-cjk-conv.safeConversion": [
         {
-          "command": "cjkConv.safeS2t",
-          "group": "1_cjkConv.safeS2t@1",
+          "command": "vscode-cjk-conv.safeS2t",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.safeT2s",
-          "group": "2_cjkConv.safeT2s@1",
+          "command": "vscode-cjk-conv.safeT2s",
+          "group": "safe",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.unsafeS2t",
+          "group": "unsafe",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.unsafeT2s",
+          "group": "unsafe",
           "when": "editorHasSelection"
         }
       ],
-      "cjkConv.jpConversion": [
+      "vscode-cjk-conv.jpConversion": [
         {
-          "command": "cjkConv.safeJp2Zht",
-          "group": "1_cjkConv.jp2Zht@1",
+          "command": "vscode-cjk-conv.safeJp2Zht",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.safeJp2Zhs",
-          "group": "2_cjkConv.jp2Zhs@1",
+          "command": "vscode-cjk-conv.safeJp2Zhs",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.safeZh2Jp",
-          "group": "3_cjkConv.zh2Jp@1",
+          "command": "vscode-cjk-conv.safeZh2Jp",
+          "group": "safe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.unsafeJp2Zht",
-          "group": "-1_cjkConv.unsafeJp2Zht@1",
+          "command": "vscode-cjk-conv.unsafeJp2Zht",
+          "group": "unsafe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.unsafeJp2Zhs",
-          "group": "5_cjkConv.unsafeJp2Zhs@1",
+          "command": "vscode-cjk-conv.unsafeJp2Zhs",
+          "group": "unsafe",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.unsafeZh2Jp",
-          "group": "6_cjkConv.unsafeZh2Jp@1",
+          "command": "vscode-cjk-conv.unsafeZh2Jp",
+          "group": "unsafe",
           "when": "editorHasSelection"
         }
       ],
-      "cjkConv.unsafeConversion": [
+      "vscode-cjk-conv.phraseConversion": [
         {
-          "command": "cjkConv.unsafeS2t",
-          "group": "1_cjkConv.unsafeS2t@1",
+          "command": "vscode-cjk-conv.s2tPhrase",
+          "group": "phrase",
           "when": "editorHasSelection"
         },
         {
-          "command": "cjkConv.unsafeT2s",
-          "group": "2_cjkConv.unsafeT2s@1",
-          "when": "editorHasSelection"
-        }
-      ],
-      "cjkConv.phraseConversion": [
-        {
-          "command": "cjkConv.s2tPhrase",
-          "group": "1_cjkConv.s2tPhrase@1",
-          "when": "editorHasSelection"
-        },
-        {
-          "command": "cjkConv.t2sPhrase",
-          "group": "2_cjkConv.t2sPhrase@1",
+          "command": "vscode-cjk-conv.t2sPhrase",
+          "group": "phrase",
           "when": "editorHasSelection"
         }
       ],
       "editor/title": [
         {
-          "command": "cjkConv.menu",
+          "command": "vscode-cjk-conv.menu",
           "when": "editorHasSelection",
           "group": "navigation"
         }
       ],
       "scm/title": [
         {
-          "command": "cjkConv.menu",
+          "command": "vscode-cjk-conv.menu",
           "when": "scmProvider == git",
           "group": "navigation"
         }
@@ -253,24 +249,20 @@
     },
     "submenus": [
       {
-        "id": "cjkConv.menu",
-        "label": "CJK 簡繁轉換"
-      },
-      {
-        "id": "cjkConv.safeConversion",
+        "id": "vscode-cjk-conv.safeConversion",
         "label": "字元級轉換"
       },
       {
-        "id": "cjkConv.jpConversion",
+        "id": "vscode-cjk-conv.jpConversion",
         "label": "日文轉換 (JP)"
       },
       {
-        "id": "cjkConv.unsafeConversion",
-        "label": "字元級轉換 (unsafe)"
+        "id": "vscode-cjk-conv.phraseConversion",
+        "label": "詞組級轉換"
       },
       {
-        "id": "cjkConv.phraseConversion",
-        "label": "詞組級轉換"
+        "id": "vscode-cjk-conv.menu",
+        "label": "CJK 簡繁轉換"
       }
     ]
   },

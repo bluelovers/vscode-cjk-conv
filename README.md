@@ -36,7 +36,7 @@
 
 ```json
 {
-  "cjkConv.defaultDirection": "s2t"
+  "vscode-cjk-conv.defaultDirection": "s2t"
 }
 ```
 
