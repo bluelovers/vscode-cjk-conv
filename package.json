@@ -1,0 +1,142 @@
+{
+  "name": "vscode-cjk-conv",
+  "displayName": "CJK Converter - 簡繁中文轉換",
+  "description": "在編輯器中快速將選取文字在簡體中文與繁體中文之間互相轉換",
+  "version": "0.1.0",
+  "publisher": "bluelovers",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cjkConv.menu",
+        "title": "CJK 簡繁轉換...",
+        "icon": "$(replace)"
+      },
+      {
+        "command": "cjkConv.s2t",
+        "title": "CJK: 簡體 → 繁體"
+      },
+      {
+        "command": "cjkConv.t2s",
+        "title": "CJK: 繁體 → 簡體"
+      },
+      {
+        "command": "cjkConv.s2tPhrase",
+        "title": "CJK: 詞組簡轉繁"
+      },
+      {
+        "command": "cjkConv.t2sPhrase",
+        "title": "CJK: 詞組繁轉簡"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "cjkConv.menu",
+        "label": "CJK 簡繁轉換"
+      },
+      {
+        "id": "cjkConv.charConversion",
+        "label": "字元級轉換"
+      },
+      {
+        "id": "cjkConv.phraseConversion",
+        "label": "詞組級轉換"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "cjkConv.menu",
+          "when": "editorHasSelection",
+          "group": "1_cjkConv@1"
+        }
+      ],
+      "cjkConv.menu": [
+        {
+          "submenu": "cjkConv.charConversion",
+          "group": "cjkConv.char@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "submenu": "cjkConv.phraseConversion",
+          "group": "cjkConv.phrase@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.menu",
+          "group": "cjkConv.quickpick@1",
+          "when": "editorHasSelection"
+        }
+      ],
+      "cjkConv.charConversion": [
+        {
+          "command": "cjkConv.s2t",
+          "group": "cjkConv.s2t@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.t2s",
+          "group": "cjkConv.t2s@1",
+          "when": "editorHasSelection"
+        }
+      ],
+      "cjkConv.phraseConversion": [
+        {
+          "command": "cjkConv.s2tPhrase",
+          "group": "cjkConv.s2tPhrase@1",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "cjkConv.t2sPhrase",
+          "group": "cjkConv.t2sPhrase@1",
+          "when": "editorHasSelection"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "cjkConv.menu",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cjkConv.menu",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "CJK Converter",
+      "properties": {
+        "cjkConv.defaultDirection": {
+          "type": "string",
+          "enum": [
+            "s2t",
+            "t2s"
+          ],
+          "default": "s2t",
+          "description": "預設轉換方向（由 Quick Pick 選單觸發時使用）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node --run compile",
+    "compile": "tsc -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}

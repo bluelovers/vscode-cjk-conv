@@ -1,0 +1,20 @@
+// 編譯擴展後，在新的 VS Code 視窗中啟動除錯
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Extension",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/out/**/*.js"
+      ],
+      "preLaunchTask": "pnpm: compile",
+      "sourceMaps": true,
+      "console": "integratedTerminal"
+    }
+  ]
+}
