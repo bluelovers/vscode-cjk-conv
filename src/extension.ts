@@ -11,42 +11,42 @@
  */
 
 import * as vscode from "vscode";
-import { convert, ConvertDirection } from "./converter";
+import { convert, EnumConvertDirection } from "./converter";
 
 // ── Quick Pick 選項 ──────────────────────────────────
 
-interface CJKQuickPickItem extends vscode.QuickPickItem {
-	direction: ConvertDirection;
+interface ICJKQuickPickItem extends vscode.QuickPickItem {
+	direction: EnumConvertDirection;
 }
 
-const QUICK_PICK_ITEMS: CJKQuickPickItem[] = [
+const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 	{
 		label: "$(text-size) 簡體 → 繁體",
 		description: "字元級轉換 (Simplified → Traditional)",
-		direction: ConvertDirection.CharS2T,
+		direction: EnumConvertDirection.CharS2T,
 	},
 	{
 		label: "$(text-size) 繁體 → 簡體",
 		description: "字元級轉換 (Traditional → Simplified)",
-		direction: ConvertDirection.CharT2S,
+		direction: EnumConvertDirection.CharT2S,
 	},
 	{
 		label: "$(book) 詞組簡轉繁",
 		description: "詞組級轉換 (Phrase S→T)",
-		direction: ConvertDirection.PhraseS2T,
+		direction: EnumConvertDirection.PhraseS2T,
 	},
 	{
 		label: "$(book) 詞組繁轉簡",
 		description: "詞組級轉換 (Phrase T→S)",
-		direction: ConvertDirection.PhraseT2S,
+		direction: EnumConvertDirection.PhraseT2S,
 	},
 ];
 
-const DIRECTION_LABEL: Record<ConvertDirection, string> = {
-	[ConvertDirection.CharS2T]: "簡→繁",
-	[ConvertDirection.CharT2S]: "繁→簡",
-	[ConvertDirection.PhraseS2T]: "詞簡→繁",
-	[ConvertDirection.PhraseT2S]: "詞繁→簡",
+const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
+	[EnumConvertDirection.CharS2T]: "簡→繁",
+	[EnumConvertDirection.CharT2S]: "繁→簡",
+	[EnumConvertDirection.PhraseS2T]: "詞簡→繁",
+	[EnumConvertDirection.PhraseT2S]: "詞繁→簡",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
@@ -71,7 +71,7 @@ function getSelectedText(editor: vscode.TextEditor): string | undefined {
  * 若無選取文字，則嘗試轉換整個輸入框的內容。
  */
 async function executeConversion(
-	direction: ConvertDirection,
+	direction: EnumConvertDirection,
 ): Promise<void> {
 	const editor = vscode.window.activeTextEditor;
 
@@ -121,7 +121,7 @@ export function activate(context: vscode.ExtensionContext): void {
 				return;
 			}
 
-			const picked = await vscode.window.showQuickPick<CJKQuickPickItem>(
+			const picked = await vscode.window.showQuickPick<ICJKQuickPickItem>(
 				QUICK_PICK_ITEMS,
 				{
 					placeHolder: "選擇簡繁轉換方向",
@@ -137,18 +137,18 @@ export function activate(context: vscode.ExtensionContext): void {
 
 	// 2) 直接轉換命令（右鍵選單 + keyboard shortcut）
 	const s2tCmd = vscode.commands.registerCommand("cjkConv.s2t", () =>
-		executeConversion(ConvertDirection.CharS2T),
+		executeConversion(EnumConvertDirection.CharS2T),
 	);
 	const t2sCmd = vscode.commands.registerCommand("cjkConv.t2s", () =>
-		executeConversion(ConvertDirection.CharT2S),
+		executeConversion(EnumConvertDirection.CharT2S),
 	);
 	const s2tPhraseCmd = vscode.commands.registerCommand(
 		"cjkConv.s2tPhrase",
-		() => executeConversion(ConvertDirection.PhraseS2T),
+		() => executeConversion(EnumConvertDirection.PhraseS2T),
 	);
 	const t2sPhraseCmd = vscode.commands.registerCommand(
 		"cjkConv.t2sPhrase",
-		() => executeConversion(ConvertDirection.PhraseT2S),
+		() => executeConversion(EnumConvertDirection.PhraseT2S),
 	);
 
 	// 將所有 disposables 加入 subscriptions

@@ -7,7 +7,7 @@
 
 // ── 介面 ──────────────────────────────────────────────
 
-export enum ConvertDirection {
+export enum EnumConvertDirection {
 	/** 字元簡轉繁 */
 	CharS2T = "char-s2t",
 	/** 字元繁轉簡 */
@@ -27,15 +27,15 @@ export enum ConvertDirection {
  * @param direction - 轉換方向
  * @returns 轉換後的文字
  */
-export function convert(text: string, direction: ConvertDirection): string {
+export function convert(text: string, direction: EnumConvertDirection): string {
 	switch (direction) {
-		case ConvertDirection.CharS2T:
+		case EnumConvertDirection.CharS2T:
 			return dummyS2T(text);
-		case ConvertDirection.CharT2S:
+		case EnumConvertDirection.CharT2S:
 			return dummyT2S(text);
-		case ConvertDirection.PhraseS2T:
+		case EnumConvertDirection.PhraseS2T:
 			return dummyPhraseS2T(text);
-		case ConvertDirection.PhraseT2S:
+		case EnumConvertDirection.PhraseT2S:
 			return dummyPhraseT2S(text);
 	}
 }
