@@ -23,6 +23,7 @@ import {
 import { zh2num, num2zh } from '@lazy-cjk/zh2num';
 import { circle2num, roman2num, str2num } from 'normalize-num';
 import { slugify, transliterate } from '@lazy-cjk/slugify';
+import { hiraganize, katakanize, transcribeNumber } from '@lazy-cjk/japanese';
 
 // ── 介面 ──────────────────────────────────────────────
 
@@ -77,6 +78,12 @@ export enum EnumConvertDirection {
 	transliterate = 'transliterate',
 	/** 中文 → URL slug */
 	slugify = 'slugify',
+	/** 片假名 → 平假名 */
+	hiraganize = 'hiraganize',
+	/** 平假名 → 片假名 */
+	katakanize = 'katakanize',
+	/** 日文數字 → 漢字表記 */
+	transcribeNumber = 'transcribeNumber',
 }
 
 // ── 轉換實作 ──────────────────────────────────────────
@@ -156,6 +163,14 @@ export function convert(
 			return transliterate(text);
 		case EnumConvertDirection.slugify:
 			return slugify(text);
+
+		// ── @lazy-cjk/japanese：假名/數字轉換 ──
+		case EnumConvertDirection.hiraganize:
+			return hiraganize(text);
+		case EnumConvertDirection.katakanize:
+			return katakanize(text);
+		case EnumConvertDirection.transcribeNumber:
+			return transcribeNumber(text);
 	}
 }
 

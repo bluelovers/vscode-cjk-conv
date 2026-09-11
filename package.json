@@ -150,11 +150,23 @@
       },
       {
         "command": "vscode-cjk-conv.transliterate",
-        "title": "Slugify: CJK → 連續拼音"
+        "title": "拼音: CJK → 連續拼音 (transliterate)"
       },
       {
         "command": "vscode-cjk-conv.slugify",
-        "title": "Slugify: CJK → 分詞拼音"
+        "title": "拼音: CJK → 分詞拼音 (slugify)"
+      },
+      {
+        "command": "vscode-cjk-conv.hiraganize",
+        "title": "JP: 片假名 → 平假名"
+      },
+      {
+        "command": "vscode-cjk-conv.katakanize",
+        "title": "JP: 平假名 → 片假名"
+      },
+      {
+        "command": "vscode-cjk-conv.transcribeNumber",
+        "title": "JP: 日文數字 → 漢字表記"
       }
     ],
     "configuration": {
@@ -295,6 +307,21 @@
           "command": "vscode-cjk-conv.zh2jp_unsafe",
           "group": "vscode-cjk-conv.050_unsafe",
           "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.hiraganize",
+          "group": "vscode-cjk-conv.055_kana",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.katakanize",
+          "group": "vscode-cjk-conv.055_kana",
+          "when": "editorHasSelection"
+        },
+        {
+          "command": "vscode-cjk-conv.transcribeNumber",
+          "group": "vscode-cjk-conv.055_number",
+          "when": "editorHasSelection"
         }
       ],
       "vscode-cjk-conv.100_segment": [
@@ -422,6 +449,7 @@
   },
   "dependencies": {
     "@lazy-cjk/fullhalf": "^1.0.1",
+    "@lazy-cjk/japanese": "^1.2.39",
     "@lazy-cjk/jp-table-convert": "^1.0.55",
     "@lazy-cjk/slugify": "^1.0.105",
     "@lazy-cjk/zh-convert": "^1.0.58",

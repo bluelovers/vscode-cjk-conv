@@ -140,7 +140,7 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 	},
 	{
 		label: "$(number) 所有特殊數字 → 阿拉伯數字",
-		description: "圈圈 + 羅馬數字一次性轉換",
+		description: "圈圈 + 羅馬數字混合轉換",
 		direction: EnumConvertDirection.str2num_all,
 	},
 	// ── Slugify ──
@@ -153,6 +153,22 @@ const QUICK_PICK_ITEMS: ICJKQuickPickItem[] = [
 		label: "$(symbol-letter) CJK → 分詞拼音",
 		description: "中文/日文/韓文 → 分詞拼音",
 		direction: EnumConvertDirection.slugify,
+	},
+	// ── Japanese ──
+	{
+		label: "$(symbol-letter) 片假名 → 平假名",
+		description: "カタカナ → ひらがな",
+		direction: EnumConvertDirection.hiraganize,
+	},
+	{
+		label: "$(symbol-letter) 平假名 → 片假名",
+		description: "ひらがな → カタカナ",
+		direction: EnumConvertDirection.katakanize,
+	},
+	{
+		label: "$(symbol-number) 日文數字 → 漢字表記",
+		description: "123 → 百二十三",
+		direction: EnumConvertDirection.transcribeNumber,
 	},
 ];
 
@@ -182,6 +198,9 @@ const DIRECTION_LABEL: Record<EnumConvertDirection, string> = {
 	[EnumConvertDirection.str2num_all]: "特殊→123",
 	[EnumConvertDirection.transliterate]: "CJK→連續拼音",
 	[EnumConvertDirection.slugify]: "CJK→分詞拼音",
+	[EnumConvertDirection.hiraganize]: "片→平",
+	[EnumConvertDirection.katakanize]: "平→片",
+	[EnumConvertDirection.transcribeNumber]: "日數→漢字",
 };
 
 // ── 輔助函式 ─────────────────────────────────────────
@@ -361,6 +380,18 @@ export function activate(context: vscode.ExtensionContext): void {
 		"vscode-cjk-conv.slugify",
 		() => executeConversion(EnumConvertDirection.slugify),
 	);
+	const hiraganizeCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.hiraganize",
+		() => executeConversion(EnumConvertDirection.hiraganize),
+	);
+	const katakanizeCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.katakanize",
+		() => executeConversion(EnumConvertDirection.katakanize),
+	);
+	const transcribeNumberCmd = vscode.commands.registerCommand(
+		"vscode-cjk-conv.transcribeNumber",
+		() => executeConversion(EnumConvertDirection.transcribeNumber),
+	);
 
 	// 將所有 disposables 加入 subscriptions
 	context.subscriptions.push(
@@ -390,6 +421,9 @@ export function activate(context: vscode.ExtensionContext): void {
 		str2numAllCmd,
 		transliterateCmd,
 		slugifyCmd,
+		hiraganizeCmd,
+		katakanizeCmd,
+		transcribeNumberCmd,
 	);
 }
 

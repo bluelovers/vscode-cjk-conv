@@ -11,6 +11,9 @@ importers:
       '@lazy-cjk/fullhalf':
         specifier: ^1.0.1
         version: 1.0.1
+      '@lazy-cjk/japanese':
+        specifier: ^1.2.39
+        version: 1.2.39
       '@lazy-cjk/jp-table-convert':
         specifier: ^1.0.55
         version: 1.0.55
