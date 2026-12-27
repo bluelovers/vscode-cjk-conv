@@ -417,7 +417,7 @@
         {
           "command": "vscode-cjk-conv.900_quickpick",
           "when": "scmProvider == git",
-          "group": "navigation"
+          "group": "navigation@10"
         }
       ]
     },
