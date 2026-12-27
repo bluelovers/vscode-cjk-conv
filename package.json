@@ -1,7 +1,7 @@
 {
   "name": "vscode-cjk-conv",
   "displayName": "CJK Converter - 中文漢字轉換",
-  "version": "0.1.5",
+  "version": "0.1.7",
   "description": "將選取的漢字在簡／繁／日之間快速互相轉換，並支援全半形切換、數字轉換及拼音 Slugify ...與其他等功能。",
   "categories": [
     "Other"

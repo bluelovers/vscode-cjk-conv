@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.1.7](https://github.com/bluelovers/vscode-cjk-conv/compare/vscode-cjk-conv@0.1.4...vscode-cjk-conv@0.1.7) (2026-12-27)
+
+
+
+### 🛠　Build System
+
+* **deps:** 新增 ncu 指令以利管理依賴版本更新 ([1e3d5d2](https://github.com/bluelovers/vscode-cjk-conv/commit/1e3d5d2554305e44820f284f1eae82805b148fce))
+
+
+### ♻️　Chores
+
+* **config:** 更新指令群組排序權重 ([81411bf](https://github.com/bluelovers/vscode-cjk-conv/commit/81411bfd8b77392ddf4135b5ad57873ffebe5265))
+* **deps:** 更新專案依賴套件版本 ([c4ca316](https://github.com/bluelovers/vscode-cjk-conv/commit/c4ca316f1c49ac4343ae413970072d1f941a11a3))
+
+
+### 🔖　Miscellaneous
+
+* . ([a0e156a](https://github.com/bluelovers/vscode-cjk-conv/commit/a0e156a2d5f79daa571dfb7c50e6e577ffb63d1b))
+
+
+
 ## [0.1.4](https://github.com/bluelovers/vscode-cjk-conv/compare/vscode-cjk-conv@0.1.3...vscode-cjk-conv@0.1.4) (2026-09-11)
 
 
