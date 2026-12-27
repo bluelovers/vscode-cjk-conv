@@ -45,6 +45,7 @@
     "compile:tsc": "echo dotenv --override -- tsc -p ./ && echo compile done",
     "esbuild-base": "pnpm dlx esbuild ./src/extension.ts --bundle --sourcemap --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
     "package": "dotenv --override -- vsce package --no-dependencies",
+    "ncu": "yarn-tool ncu -u",
     "sort-package-json": "yarn-tool sort",
     "vscode:prepublish": "node --run esbuild-base -- --minify",
     "vscode:publish": "dotenv --override -- pnpm vsce publish --no-dependencies",
