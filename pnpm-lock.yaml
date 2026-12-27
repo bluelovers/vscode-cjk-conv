@@ -49,7 +49,7 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       '@types/vscode':
-        specifier: ^1.150.0
+        specifier: ^1.85.0
         version: 1.150.0
       debug-color2:
         specifier: ^3.0.2
