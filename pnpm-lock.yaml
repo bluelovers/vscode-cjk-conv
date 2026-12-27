@@ -9,126 +9,135 @@ importers:
   .:
     dependencies:
       '@lazy-cjk/fullhalf':
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^1.0.4
+        version: 1.0.4
       '@lazy-cjk/japanese':
-        specifier: ^1.2.39
-        version: 1.2.39(ts-toolbelt@9.6.0)
+        specifier: ^2.0.0
+        version: 2.0.0(ts-toolbelt@9.6.0)
       '@lazy-cjk/jp-table-convert':
-        specifier: ^1.0.55
-        version: 1.0.55
+        specifier: ^2.0.3
+        version: 2.0.3(ts-toolbelt@9.6.0)
       '@lazy-cjk/slugify':
-        specifier: ^1.0.105
-        version: 1.0.105(ts-toolbelt@9.6.0)
+        specifier: ^2.0.3
+        version: 2.0.3(ts-toolbelt@9.6.0)
       '@lazy-cjk/zh-convert':
-        specifier: ^1.0.58
-        version: 1.0.58
+        specifier: ^2.0.1
+        version: 2.0.1(ts-toolbelt@9.6.0)
       '@lazy-cjk/zh2num':
-        specifier: ^1.0.2
-        version: 1.0.2(ts-toolbelt@9.6.0)
+        specifier: ^1.0.5
+        version: 1.0.5(ts-toolbelt@9.6.0)
       '@novel-segment/pretty-diff':
-        specifier: ^1.0.28
-        version: 1.0.28(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
+        specifier: ^1.0.33
+        version: 1.0.33(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
       array-hyper-unique:
-        specifier: ^2.1.8
-        version: 2.1.8
+        specifier: ^2.1.10
+        version: 2.1.10(ts-toolbelt@9.6.0)
       chinese-parseint2:
-        specifier: ^2.0.6
-        version: 2.0.6
+        specifier: ^2.0.12
+        version: 2.0.12
       normalize-num:
-        specifier: ^1.0.16
-        version: 1.0.16
+        specifier: ^1.0.19
+        version: 1.0.19
       uni-string:
-        specifier: ^2.0.7
-        version: 2.0.7
+        specifier: ^2.0.10
+        version: 2.0.10
       unicode:
         specifier: ^14.0.0
         version: 14.0.0
     devDependencies:
       '@types/node':
-        specifier: ^20.11.0
-        version: 20.19.43
+        specifier: ^26.6.12
+        version: 26.6.12
       '@types/vscode':
-        specifier: ^1.85.0
-        version: 1.137.0
+        specifier: ^1.150.0
+        version: 1.150.0
       debug-color2:
-        specifier: ^1.3.2
-        version: 1.3.2(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
+        specifier: ^3.0.2
+        version: 3.0.2(ts-toolbelt@9.6.0)
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
 
 packages:
 
-  '@lazy-array/util-unique@1.0.7':
-    resolution: {integrity: sha512-Qd3yR/Zpd+r7XvyTTjS11U2cNr5xLKttBlC2O2bMpugbxPK9vNE/Wo1zIQc59cIK9ksygCJB2PJZ2TrOjvS9Mw==}
+  '@lazy-array/util-unique@1.0.9':
+    resolution: {integrity: sha512-Wx8hBIkjIXCPKBfoLjXzlwktdlMA84qrSDE7xE0QLGRWGGbInl9+ZIWpy0Ny0tdL6S1qsT9P8ccqHuGsQ3tq2Q==}
 
-  '@lazy-cjk/cns-11643@1.0.36':
-    resolution: {integrity: sha512-rLqryWZqXCS5o7WRIn3HUgAy5I7K2vnMeQBMBP4AM6xozdbX9kIIGmD4L73B814K3cI++wKg4L1nCFieUrtTSQ==}
+  '@lazy-cjk/cns-11643@2.0.0':
+    resolution: {integrity: sha512-sW457JjEku2MqInwIOld++v26pbKqYcSOO1Q49lVs4BQcmYFdJYrjnjYnyLE9t89/qLMfFSJmVdJZ0ReMSFd/w==}
 
-  '@lazy-cjk/emoji-regex@1.0.25':
-    resolution: {integrity: sha512-oT4pqtbaQEbA8q/DA2oCOwdGBNaGn6eIjNp+OBP+4oU8RyILdHL2YKFKJg+mTZeIwd+HlFQyXDOqBER+DrSjrw==}
+  '@lazy-cjk/emoji-regex@2.0.0':
+    resolution: {integrity: sha512-ml9M7ETe4zfW7WJzOcJ9VLTdV1/7Bzl0JYNvH0/2vEQ9iMlAk4DzWln5cu+DsF1AzQA1urolJ8VjsQPCF+i0Wg==}
 
-  '@lazy-cjk/fullhalf-char-code@1.0.1':
-    resolution: {integrity: sha512-PvQqO22KAZ0RdmctE/CVDwYUCJRpPh7El05tAAw0Rpbv6jwT7ry3LdA1ZP4n9D+Rn90vmyHWuyI9RHxASJAi3Q==}
+  '@lazy-cjk/fullhalf-char-code@1.0.7':
+    resolution: {integrity: sha512-Kl2HSik7q5TCqWQi+bBvW/XpI2CScOqm55Ok22j4QBACBlbTU/eHPBgZ1Zp0XuQAc+SyGNsC2TXfKK45bn4MaA==}
 
-  '@lazy-cjk/fullhalf-data@1.0.1':
-    resolution: {integrity: sha512-3LSLcX/orvQUTfsBCMJk7RpKCzmfxIJN8NGPiZuvw1oRQAlg3BgXKlD3Db9PsghxT5VNamAIqfWsKKLPu0JLnw==}
+  '@lazy-cjk/fullhalf-data@1.0.7':
+    resolution: {integrity: sha512-ToYJYdKY4d+treHoEAKB9ubfO9QJoTRBtlS0AK0exjmtV5TpzgyGBGZvZBEGb5XQQWbia/4lUUY1mM1ZBHpuYg==}
 
-  '@lazy-cjk/fullhalf@1.0.1':
-    resolution: {integrity: sha512-c3yB9u2K1SV+tTpGOWog/vF+f1J+/rWl0fvQUYYvCNJFmFn0esXDZ8zq9S1v2XzhNuZ/hJUzTeLMzq+q9+KqNw==}
+  '@lazy-cjk/fullhalf@1.0.4':
+    resolution: {integrity: sha512-FOv8aT+JMsWRnnVGxW85319XU3OzAVbVbzDp+7C+bCOupBZA2MWRRCm0m9LYPFVftzEHPGwfdvQ06a0ywPH4oA==}
 
   '@lazy-cjk/japanese@1.2.39':
     resolution: {integrity: sha512-+Bjf1Wvre7LCSbNkRWJg/hoTYhcd2RAlg+Lg6fqAFIA3m3wCzqxj3wXi9VKXy08U5gnULIdgZvfawIxI++pcPA==}
 
-  '@lazy-cjk/jp-table-alias@1.0.50':
-    resolution: {integrity: sha512-zHfC6PsWQbKBO99jWH84uscIE1GCYz330f4zzpUXE9oaQdgwGsKHvM5pdzVbUvu/Hl5JaIhTKS8svo7WoxaumA==}
+  '@lazy-cjk/japanese@2.0.0':
+    resolution: {integrity: sha512-sOtqggylUK4KL+4wwmF8oxkSsy2CJ48Y6odhIwYVhPw84abk8xa1d/a2Yl9IS2SSfGx4ClYKBXwnDKKNgtEA3w==}
 
-  '@lazy-cjk/jp-table-comparison@1.0.35':
-    resolution: {integrity: sha512-KJruA+Pt5zCb5UHDzGxljvc2Dg0xMVklmG2o5AvgoQoeRRNJ1gZB0dABEe4tXUk+EMVHy/ClkVXO2YRy0qcG9g==}
+  '@lazy-cjk/jp-table-alias@2.0.3':
+    resolution: {integrity: sha512-QKsvCV3S/W1ZQDOH8TcnPRH7WtfVxWnOoSFhLlaSfOYlrIRlzWs2i5wuBgkO0lnZzKSVxxgvBdy8Fm8awnR3ag==}
 
-  '@lazy-cjk/jp-table-convert@1.0.55':
-    resolution: {integrity: sha512-R5FUP9dFlo/QQYKkIlQnlBAd17Pqc6YXqwidNOiMvm3OP84/7FdfCufJ6OFHrA274hQazeXCLyC0B3CI24kxtQ==}
+  '@lazy-cjk/jp-table-comparison@2.0.3':
+    resolution: {integrity: sha512-Q7jOee/7IaO1GzYfzqobf2rwEKWJcSygV66B1AOGV3Vz1duBb1Ms+J1zQ9w0CmADnod9l6/WtZVV4bJImxHvqA==}
 
-  '@lazy-cjk/korean-romanize@1.0.33':
-    resolution: {integrity: sha512-AsrQDWaGWbv4M9EOOtZLqCO5BZueOrKiGA7hGe0u0cdRhtHiJba2sAclsuhVjQ/4eF5Qvv2nAqEe7JvUBLYJHQ==}
+  '@lazy-cjk/jp-table-convert@2.0.3':
+    resolution: {integrity: sha512-Cd/LnHoMKog27n9NMGBANRFFt2+jLkEeM96PERaJy4rHLZxxtMXk4okzGCY8i1biPGDKVltwZbqgQF3cnE+W4Q==}
+
+  '@lazy-cjk/korean-romanize@2.0.1':
+    resolution: {integrity: sha512-WnQMI5St3ZmrWp3rzkjbBd9iOzhLgi7ftDcjl8vrFrHYlOZ2zCFfT42gqEareYMnywH5NxnKroxN6wAr2V4hcg==}
     hasBin: true
 
-  '@lazy-cjk/slugify@1.0.105':
-    resolution: {integrity: sha512-ynXsfBTfV8A0C2UXBLic/HnxYrtYz5SpFF2VP39Knxt7Qsmp233PZKUV2huJhgGIpLa6k5zgnvwwI0cDBeKuew==}
+  '@lazy-cjk/slugify@2.0.3':
+    resolution: {integrity: sha512-p9PZWKPI9C1ptG1M53wzYRXcrClMv/4LNPfRc2/pxxYNRX9e2/2gHiNwU7lhX6vdPHVpTDtfi4KZsy34hWU4LA==}
 
-  '@lazy-cjk/static-build-zh-convert@1.0.61':
-    resolution: {integrity: sha512-W7/ig5FpfzuFmQ9EvERWBWglh0XnupRAVUFkgm6BEY75lK2FoNU/FC5+VIN4gntnrcXo7ea6iFZAqDtwvY4a+g==}
+  '@lazy-cjk/static-build-zh-convert@2.0.1':
+    resolution: {integrity: sha512-e32KRt6lC9IEFhLyRokhrCYcTKYdIpwu58w89GhOyrft6RC9oPbigV1mEko56hoz1effkmdbBF2K4U3LhqIONg==}
 
-  '@lazy-cjk/zh-convert@1.0.58':
-    resolution: {integrity: sha512-q3mmZLGr8SwKHJUqdK91pW14vF2Byf7Z4ngrG6jpcZ5I9X4R2vEvcHm5W2RNZFLJUkCQRF/ByJKAG3aGe0HgJQ==}
+  '@lazy-cjk/zh-convert@2.0.1':
+    resolution: {integrity: sha512-g8pTAEGbpUSyrjIl6iK6EqSpia0QSTHUYSkXgKMOQFSBS3ceiiXX+/7Kc1v2MnSda8LhVr1yfFKj+SMUa9ntyg==}
 
-  '@lazy-cjk/zh-slugify@1.0.96':
-    resolution: {integrity: sha512-LxwLZ9YQF81j6OVdHjvAk/rj4C84g0F5kF6JEE1O3NmkiQwGk+no739C2dpnojv50diBqUtFpvy2oLoqVoxvzg==}
+  '@lazy-cjk/zh-slugify@2.0.3':
+    resolution: {integrity: sha512-ydqTjsgS59/CX53esD0PqZyoGaLOo5X3EghiipesjrDi9MTlOoh/rzs4XohA5T4dwmuDUtAiXbQoqZVxMkQMag==}
 
-  '@lazy-cjk/zh-table-alias@1.0.72':
-    resolution: {integrity: sha512-ZCKQZMYvVOrs+BKvm3UV6MSCT+HrUQz2uFibni23UeqGIOavcz0+gR5VvipuhqWwTN8XqJgjx5Mu9uRoe7vN8w==}
+  '@lazy-cjk/zh-table-alias@2.0.3':
+    resolution: {integrity: sha512-MlutGO09sAXX28vmFe4OBaQDk+Q5KqqcKRU7wkxQ98yztvtt+ldHwUjXqO0SXyQUwNLLxe+bpw97ZtWQVr7J+w==}
 
-  '@lazy-cjk/zh-table-greedy@1.0.97':
-    resolution: {integrity: sha512-h+8+FruetQ5QvovlQEtp2/6rBJsbztAVp0VdwP51N43MUVsnNJsgdbcZtqyqpKFoOD8Yt8nwXz/fT/6W1XprjQ==}
+  '@lazy-cjk/zh-table-greedy@2.0.3':
+    resolution: {integrity: sha512-3e+PIeRLUijbWv9IqYbGXxnnXxQvzJKWfBDyOWV6SuX4Q5JjHP4o6wrJHwS3HMjxgBKn0w3pC3l/6utjNtxRzQ==}
 
-  '@lazy-cjk/zh-table-list@1.0.94':
-    resolution: {integrity: sha512-4a0EO6OB9pnLttVYJmSDZ0EKccOJLqywKRB70b9N/ZeUkI4tPRfdV+P6fMZpTH9N1DM/d1hm57ZKEeQ2qjExrg==}
+  '@lazy-cjk/zh-table-list@2.0.3':
+    resolution: {integrity: sha512-UR+k+dyDIJjRi8pku/jCPGxYAKQUZbH9VuujXya/LPlnza4IEjnmw5kEOtiLV3fuSMy6RRtKkIoNefwjgu2x3A==}
 
-  '@lazy-cjk/zh2num@1.0.2':
-    resolution: {integrity: sha512-fKxPKWZ/eNYqDBtBYkPxzuFgJW36U77Djw6HS6fK61mylcVwC5lo/8jsnWcG5H0ubSK8HBeRp7wSsPchzXOA/Q==}
+  '@lazy-cjk/zh2num@1.0.5':
+    resolution: {integrity: sha512-JJpyinCTDAmJepytEAMzNA8ivD9JnCVdLbGtcNCFgfYSy7CJlE0KgUcIwI6E3AmBYOn7Ml3teVc24cYOjB9Hhw==}
 
-  '@novel-segment/pretty-diff@1.0.28':
-    resolution: {integrity: sha512-a6XA/3UGX2cOs/a35UA/Cq42qFp1pdEqt0/thyZlPU90hWNJesicGNhh6UagECJJTGTTIzkAsAjidL/P+W9Lzg==}
+  '@lazy-num/parse-number-string@1.0.1':
+    resolution: {integrity: sha512-ktfUeOjk81LK2nbNPv8+dO9dRiSgk32EKudsWchh3TnzxiPAa8kHfdtIdBJi1OoRUlZ6nP+3I/2q3hh5CTWMow==}
 
-  '@novel-segment/stringify@1.0.18':
-    resolution: {integrity: sha512-EGoxoNJgEPG/ZSiV/K7gCchjsIana9VTQ5tVX41DW3OrXa7CCPuwYn9C1hKOqnCnLNWq6/ouK7K4+BqoY80aSg==}
+  '@novel-segment/pretty-diff@1.0.33':
+    resolution: {integrity: sha512-j0RHWhUtjxclNFJdlRnQyL+XezobDO8VO8LRW2qLO6gk4hdFNYEIIXNDO9lS2ASYJilWPi1usX1igmbheQzlAw==}
 
-  '@novel-segment/types@1.0.14':
-    resolution: {integrity: sha512-0UMNyl9p1tUK7ZvMLtJ66l5/zYPqJJip0JICw3jUZoT8C0pbXJHaJGDzszxRzaOeEceeKw6Rjf/pkLE605yQbQ==}
+  '@novel-segment/stringify@1.0.23':
+    resolution: {integrity: sha512-YsK4NMfkL26K7g45iJHB9ezWTddzXRdJxcb2rkF0b6JIWM/bEVbKEsABbXJFthy1C3a7Y7lSvYJ7EhHMxciTQw==}
 
-  '@regexp-cjk/regex-pinyin@1.0.14':
-    resolution: {integrity: sha512-CQ+ioF368VmusAcmzfVLk8CKHZOVs8dCvSEXA2IFHqQUq410PE4r5h7s0nT5psrtjUxZnLtM3XCQzk38N27FvA==}
+  '@novel-segment/types@1.0.16':
+    resolution: {integrity: sha512-OJs+DUwSwlKpt8UfMEezQa9aWE5MjpiXB/b+8umJx0tIX1gethia+/v+/cNzfUBHjISNDxA+QY62pDna2OX9wQ==}
+
+  '@regexp-cjk/regex-pinyin@2.0.0':
+    resolution: {integrity: sha512-iyTpJQ4qW9s9vnX6ez0cCsgzvR37kSvYUqXoFcGUWH1geUiZHPL06yNQlRAsuBU1nFwsp69avpkhnBCDsAjJTQ==}
+
+  '@regexp-cjk/types@2.0.0':
+    resolution: {integrity: sha512-8ZHjNKWQsd+mG9+3sQgTX6taUZs4KnT9gBn0elbzQTGxbF05fHAz7GFaRp6NFn6laHN76zmRZI1AnS9QoaMuxA==}
 
   '@sindresorhus/transliterate@0.1.2':
     resolution: {integrity: sha512-5/kmIOY9FF32nicXH+5yLNTX4NJ4atl7jRgqAJuIn/iyDFXBktOKDxCvyGE/EzmF4ngSUvjXxQUQlQiZ5lfw+w==}
@@ -140,128 +149,137 @@ packages:
   '@types/luxon@3.7.5':
     resolution: {integrity: sha512-jJ41Q4z6ZVO260MNDdHfW7+7a5iMiX8Mr6ZJHcmgrvhZha6dz5704o/lF2kKl6URjH6ivEL97w9xS/MgpJEphg==}
 
-  '@types/node@20.19.43':
-    resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
+  '@types/luxon@3.7.6':
+    resolution: {integrity: sha512-6KSjliQAXK8ZLgFQO4B7iE4Rpf/B3rItzCFuXezBY/XIAGxOdLd7vRNK9/StRPwiS/yJsVbB7HKpW46B8tcEuQ==}
 
-  '@types/vscode@1.137.0':
-    resolution: {integrity: sha512-0dc/BBWxkyUsJzXIZ7PkKSalThmS4xiBT+8YEDiWdCefRKHGVV5ZNkM5NB5ULYamallYJujIfncNoXWFlyzL8A==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@types/vscode@1.150.0':
+    resolution: {integrity: sha512-1o/yKUmMS2GUkF7dJbALShRsZT95RmYYhHgv5SVwQOO4k9owlrYprooxuzMd5KqWiUkm4lTZd7URkVu5SbFFOQ==}
+
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -270,8 +288,12 @@ packages:
     resolution: {integrity: sha512-VT0ZI6kZRdTh8YyJw3SMbYm/u+NqfsAxEpWO0Pf9sq8/e94WxxOpPKx9FR1FlyCtOVDNOQ+8ntlqFxiRc+r5qA==}
     engines: {node: '>=4'}
 
-  array-hyper-unique@2.1.8:
-    resolution: {integrity: sha512-HbOTmCsWMvj5CLsepiPC0sjsSYu8/YPcmKsrvStkLaHrIUUAo0L6xZxM5NabzxKgB9QN4O/2ScDUzrC1js0S5g==}
+  ansi-styles@5.2.0:
+    resolution: {integrity: sha512-Cxwpt2SfTzTtXcfOlzGEee8O+c+MmUgGrNiBcXnuWxuFJHe6a5Hz7qwhwe5OgaSYI0IJvkLqWX1ASG+cJOkEiA==}
+    engines: {node: '>=10'}
+
+  array-hyper-unique@2.1.10:
+    resolution: {integrity: sha512-FDegHNf6erq/dy+SbWjd47FJxt96Zyh3AlVt77VbZyjVnVpgb9aVdLBV3VxrDQeEtgTRG8Q72qCM9ngl1X4XDQ==}
 
   big.js@7.0.1:
     resolution: {integrity: sha512-iFgV784tD8kq4ccF1xtNMZnXeZzVuXWWM+ERFzKQjv+A5G9HC8CY3DuV45vgzFFcW+u2tIvmF95+AzWgs6BjCg==}
@@ -280,8 +302,8 @@ packages:
     resolution: {integrity: sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==}
     engines: {node: '>=4'}
 
-  chinese-parseint2@2.0.6:
-    resolution: {integrity: sha512-OZNUZHJ29I4HLj1sz2m41vO2gk1xxZridWc3YW2FB6y7Mda6Si3fpPzcAFA5vst0ZQBDbBxIJxioK/FV7zrp/A==}
+  chinese-parseint2@2.0.12:
+    resolution: {integrity: sha512-qgtcA3Mm83k8VzlssaeT+/11uFjXbuKi4yhGf5ZJxSZYkOjxs+/hqW5MSZWTLZqOLb8rz93XCW6p5+NnkOIzEQ==}
 
   class-proxy@2.0.0:
     resolution: {integrity: sha512-BDQfDF/EThTivmMgaEpiwToj20nDzpXoverANmY7aJyTe2z4ss8ZRlFnWFkJqcMli9HvNDzO1+getFeoED/xZg==}
@@ -292,13 +314,22 @@ packages:
   color-name@1.1.3:
     resolution: {integrity: sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw==}
 
-  crlf-normalize@1.0.20:
-    resolution: {integrity: sha512-h/rBerTd3YHQGfv7tNT25mfhWvRq2BBLCZZ80GFarFxf6HQGbpW6iqDL3N+HBLpjLfAdcBXfWAzVlLfHkRUQBQ==}
+  crlf-normalize@1.0.26:
+    resolution: {integrity: sha512-DwpOb11pdg1dlCjklq7Y911mJjn6kcrP81HCh4AZ6IDyQ5H7tc2qcSgMQNtVa2XB6Y04LvBwYLlFSKYEKGZPMA==}
+
+  dayjs-tz-helper@1.0.8:
+    resolution: {integrity: sha512-ixa8bXo+bh/XjamPmtQx9c4cgCRdYrixN/Jye6T3H5a4EvotCq803CxBQxs9i5HiDCNs4GNfytsm3ZuFg+sMiA==}
+
+  dayjs@1.11.23:
+    resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
 
   debug-color2@1.3.2:
     resolution: {integrity: sha512-EJne5VbcAu8xG+m7s/7f9I0XDCEr8jzDSgJujlTTkpeF6nM27IrTrD8GllhgEjtRgk+ye7YTow8rwksfPPNQPA==}
     peerDependencies:
       debug: ^4.3.4
+
+  debug-color2@3.0.2:
+    resolution: {integrity: sha512-xhjD58fFhMGSsNlcPg6va+E2Oi8b5ugK8q3WtFXNKQaxVDUdloqAY7du49M66HMLNIFb1Nv/1kjNkRtjN1ml1A==}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -365,33 +396,36 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  normalize-num@1.0.16:
-    resolution: {integrity: sha512-0ZL8Uhl2JSVx45FjXnfcfFKS2vB2/ROI/+A48ew4/obkR1FApNAFLtL92PNC8lDod3zK0uJGawfQOnStIPg5YA==}
+  normalize-num@1.0.19:
+    resolution: {integrity: sha512-8e/UczA5lgzXMM9k6bYzdiOZ0pKSBEsV3K8CMRuYEVcidXSsiuIAmuufaDxgcQZJkqsmV8Ibrlswgy+AlZvjWw==}
 
-  num-is-roman@1.1.9:
-    resolution: {integrity: sha512-ppSIAARaFOayKA1xqHBrxusWWawbI9QNMjEGmTahWf7osTGiAnvYzmmriTjBcNSN53jZxB4zes2E/i/uh6FyBQ==}
+  num-is-roman@1.1.15:
+    resolution: {integrity: sha512-TCatVEJI/GARLF+M/1fxfxWGAa0Zp+/q8ofJOoeTfY6tjjccFbCfJ59bJGxMI2djzn/qu4RxGlJECGCTnVd0YA==}
 
   regexp-helper-core@2.0.13:
     resolution: {integrity: sha512-hvCWJLOoydeT3fu1JRwh2eCOLiRw/++hDgpdBQMKc4i0No1I39Td7J/81iJXa+OVSZvn5b7OfyJVtS9zZM9fdw==}
 
-  regexp-helper@1.0.46:
-    resolution: {integrity: sha512-KDdOqktb2H1tUJnBRHMikTODIQvjnBFhEfgDp0tp1H4m84O9mONNzmad5odnY+iqEqIMsNpEWH2PavtfNZOf+Q==}
+  regexp-helper-core@3.0.0:
+    resolution: {integrity: sha512-F9Musx8w+lT6JWW3y5gh5pNAOA1Yht6u2g+RIhSTcAFUbwtRd296eKpJ6a5FBOfvXb3vucFKHPrs08AT+MCdrw==}
 
-  regexp-support@1.0.62:
-    resolution: {integrity: sha512-K8MEFZMYmEd6CrrA8sNACSdG6Tte2m9bVLsTujf8Y/x4mzYnUdeteM4TOabJfQ10SxnzkVDN6udPzfjJON9S8Q==}
+  regexp-helper@2.0.1:
+    resolution: {integrity: sha512-6hnevi+uAAQ1KXHFZh4VcT4oH54RYqoEnyd1hVxrs2lY0srCgTkSUERu7vppgWZWALs29OtaH+x6xXMZ47WRXw==}
 
-  runes2@1.1.4:
-    resolution: {integrity: sha512-LNPnEDPOOU4ehF71m5JoQyzT2yxwD6ZreFJ7MxZUAoMKNMY1XrAo60H1CUoX5ncSm0rIuKlqn9JZNRrRkNou2g==}
+  regexp-support@2.0.0:
+    resolution: {integrity: sha512-zbEW4/pbwrIqHU0MD+gAJRnyFWALI09KkjIEVaXDYRCpGEz96eHVp5H83w2nifNayrQZG/DE2H+AzoswbxoSTg==}
 
-  sort-object-keys2@3.0.8:
-    resolution: {integrity: sha512-48gnNhe7RvUc6PNFI3IHfAxoqWzSCqmOat2VlTYnvf6QZU7hmiOa4FTnDt9wmq9NiWtLSla+0P2r0LHC8N213A==}
+  runes2@1.1.10:
+    resolution: {integrity: sha512-4Y1en7X+3i0pf9NDPMEerT1CkZlExpQJPnEPlrBXzXSIHO3etyZR6Wbpl+hHWVYRFnhPVCyPHaJks6GcCFgEiA==}
+
+  sort-object-keys2@3.0.10:
+    resolution: {integrity: sha512-mfu38UKPFskypYrs4dnmZnlfkvO2Ztv5Vg2DC0PTCcKfGgug/5outCc1HDLhANrIgntZOI+tqDLc5qc4WCVwbw==}
 
   supports-color@5.5.0:
     resolution: {integrity: sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==}
     engines: {node: '>=4'}
 
-  transliteration@2.6.1:
-    resolution: {integrity: sha512-hJ9BhrQAOnNTbpOr1MxsNjZISkn7ppvF5TKUeFmTE1mG4ZPD/XVxF0L0LUoIUCWmQyxH0gJpVtfYLAWf298U9w==}
+  transliteration@2.7.0:
+    resolution: {integrity: sha512-rCVoWvYXlRMKdwymthS6IR25z2XQnV3Iad3mQPpC+CEdvF7Q8yhq4a3HRPCIDf42nij2v5w7lItxn6cwqcSKiw==}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
@@ -410,8 +444,16 @@ packages:
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
+  ts-type@3.0.29:
+    resolution: {integrity: sha512-ric06KyftIhc2RjXpeFndr6/trfck4oLEwUVv+fsIoXNMYTTIomqQD6Qc6Hlpcr8pBFuE1c1IvP6L9tW6Og9uQ==}
+    peerDependencies:
+      ts-toolbelt: ^9.6.0
+
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
+
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
   type-detect@4.1.0:
     resolution: {integrity: sha512-Acylog8/luQ8L7il+geoSxhEkazvkslg7PSNKOX59mbB9cOveP5aq9h74Y7YU8yDpJwetzQQrfIwtf4Wp4LKcw==}
@@ -420,46 +462,46 @@ packages:
   typedarray-dts@1.0.0:
     resolution: {integrity: sha512-Ka0DBegjuV9IPYFT1h0Qqk5U4pccebNIJCGl8C5uU7xtOs+jpJvKGAY4fHGK25hTmXZOEUl9Cnsg5cS6K/b5DA==}
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
-  uni-string@2.0.7:
-    resolution: {integrity: sha512-hFR/ZccPmldF5Ldrr7BpR4dIuugP7XAVtMgGekWobcgZOuKSrVb6YeoSh1r3NrgfPgWFusGmjndoBDjgdPwFxA==}
+  uni-string@2.0.10:
+    resolution: {integrity: sha512-QXWyPHsuBmCwMnd/uAb9ga0Rqjy1+kBrebtYW8AQrjPRkDnUcVaiuvyFEKSrqKEHz+hxoJke+1ZzzwYkyVlKxQ==}
 
   unicode@14.0.0:
     resolution: {integrity: sha512-BjinxTXkbm9Jomp/YBTMGusr4fxIG67fNGShHIRAL16Ur2GJTq2xvLi+sxuiJmInCmwqqev2BCFKyvbfp/yAkg==}
     engines: {node: '>= 0.8.x'}
 
-  zero-width@1.0.29:
-    resolution: {integrity: sha512-4se1SqssNZcPQ1ZX7ErL9tK6gnKBPR8DX7i4UHNEHI1RFEpKvWCd9RyonuH8Exs8DOGRCTach3zTQs/K8e6xxg==}
+  zero-width@1.0.35:
+    resolution: {integrity: sha512-QGbPOJH0UAZD0Lm6wMRnuxKxXuBinmk2JCZMEOZxoaq9eJHmACU2HrBQlAl+V5Sq4iDcCSSZ/5TO18O8Ppl2qQ==}
 
 snapshots:
 
-  '@lazy-array/util-unique@1.0.7': {}
+  '@lazy-array/util-unique@1.0.9': {}
 
-  '@lazy-cjk/cns-11643@1.0.36':
+  '@lazy-cjk/cns-11643@2.0.0':
     dependencies:
       tslib: 2.8.1
 
-  '@lazy-cjk/emoji-regex@1.0.25':
+  '@lazy-cjk/emoji-regex@2.0.0':
     dependencies:
       tslib: 2.8.1
 
-  '@lazy-cjk/fullhalf-char-code@1.0.1': {}
+  '@lazy-cjk/fullhalf-char-code@1.0.7': {}
 
-  '@lazy-cjk/fullhalf-data@1.0.1': {}
+  '@lazy-cjk/fullhalf-data@1.0.7': {}
 
-  '@lazy-cjk/fullhalf@1.0.1':
+  '@lazy-cjk/fullhalf@1.0.4':
     dependencies:
-      '@lazy-cjk/fullhalf-char-code': 1.0.1
-      '@lazy-cjk/fullhalf-data': 1.0.1
+      '@lazy-cjk/fullhalf-char-code': 1.0.7
+      '@lazy-cjk/fullhalf-data': 1.0.7
       deepmerge: 4.3.1
-      uni-string: 2.0.7
+      uni-string: 2.0.10
 
   '@lazy-cjk/japanese@1.2.39(ts-toolbelt@9.6.0)':
     dependencies:
@@ -470,127 +512,153 @@ snapshots:
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/jp-table-alias@1.0.50':
+  '@lazy-cjk/japanese@2.0.0(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/jp-table-convert': 1.0.55
-      array-hyper-unique: 2.1.8
+      big.js: 7.0.1
+      lodash: 4.18.1
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
+
+  '@lazy-cjk/jp-table-alias@2.0.3(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@lazy-cjk/jp-table-convert': 2.0.3(ts-toolbelt@9.6.0)
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
+
+  '@lazy-cjk/jp-table-comparison@2.0.3(ts-toolbelt@9.6.0)':
+    dependencies:
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+      zero-width: 1.0.35
+    transitivePeerDependencies:
+      - ts-toolbelt
+
+  '@lazy-cjk/jp-table-convert@2.0.3(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@lazy-cjk/jp-table-comparison': 2.0.3(ts-toolbelt@9.6.0)
+      regexp-helper: 2.0.1(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+      uni-string: 2.0.10
+    transitivePeerDependencies:
+      - ts-toolbelt
+
+  '@lazy-cjk/korean-romanize@2.0.1':
+    dependencies:
       tslib: 2.8.1
 
-  '@lazy-cjk/jp-table-comparison@1.0.35':
+  '@lazy-cjk/slugify@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
-      array-hyper-unique: 2.1.8
-      tslib: 2.8.1
-      zero-width: 1.0.29
-
-  '@lazy-cjk/jp-table-convert@1.0.55':
-    dependencies:
-      '@lazy-cjk/jp-table-comparison': 1.0.35
-      regexp-helper: 1.0.46
-      tslib: 2.8.1
-      uni-string: 2.0.7
-
-  '@lazy-cjk/korean-romanize@1.0.33':
-    dependencies:
-      tslib: 2.8.1
-
-  '@lazy-cjk/slugify@1.0.105(ts-toolbelt@9.6.0)':
-    dependencies:
-      '@lazy-cjk/cns-11643': 1.0.36
-      '@lazy-cjk/emoji-regex': 1.0.25
-      '@lazy-cjk/japanese': 1.2.39(ts-toolbelt@9.6.0)
-      '@lazy-cjk/korean-romanize': 1.0.33
-      '@lazy-cjk/zh-slugify': 1.0.96(ts-toolbelt@9.6.0)
-      '@regexp-cjk/regex-pinyin': 1.0.14
+      '@lazy-cjk/cns-11643': 2.0.0
+      '@lazy-cjk/emoji-regex': 2.0.0
+      '@lazy-cjk/japanese': 2.0.0(ts-toolbelt@9.6.0)
+      '@lazy-cjk/korean-romanize': 2.0.1
+      '@lazy-cjk/zh-slugify': 2.0.3(ts-toolbelt@9.6.0)
+      '@regexp-cjk/regex-pinyin': 2.0.0
       '@sindresorhus/transliterate': 0.1.2
       emoji.json: 16.0.0
       lodash: 4.18.1
-      regexp-helper: 1.0.46
-      transliteration: 2.6.1
+      regexp-helper: 2.0.1(ts-toolbelt@9.6.0)
+      transliteration: 2.7.0
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/static-build-zh-convert@1.0.61':
+  '@lazy-cjk/static-build-zh-convert@2.0.1':
     dependencies:
       tslib: 2.8.1
 
-  '@lazy-cjk/zh-convert@1.0.58':
+  '@lazy-cjk/zh-convert@2.0.1(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/static-build-zh-convert': 1.0.61
-      array-hyper-unique: 2.1.8
-      regexp-helper: 1.0.46
+      '@lazy-cjk/static-build-zh-convert': 2.0.1
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
+      regexp-helper: 2.0.1(ts-toolbelt@9.6.0)
       tslib: 2.8.1
-      uni-string: 2.0.7
+      uni-string: 2.0.10
+    transitivePeerDependencies:
+      - ts-toolbelt
 
-  '@lazy-cjk/zh-slugify@1.0.96(ts-toolbelt@9.6.0)':
+  '@lazy-cjk/zh-slugify@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/zh-table-greedy': 1.0.97
-      '@lazy-cjk/zh-table-list': 1.0.94(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-table-greedy': 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-table-list': 2.0.3(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/zh-table-alias@1.0.72(ts-toolbelt@9.6.0)':
+  '@lazy-cjk/zh-table-alias@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/jp-table-alias': 1.0.50
-      '@lazy-cjk/zh-convert': 1.0.58
-      array-hyper-unique: 2.1.8
+      '@lazy-cjk/jp-table-alias': 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-convert': 2.0.1(ts-toolbelt@9.6.0)
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       deepmerge-plus: 4.0.1(ts-toolbelt@9.6.0)
-      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/zh-table-greedy@1.0.97':
+  '@lazy-cjk/zh-table-greedy@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
-      array-hyper-unique: 2.1.8
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       tslib: 2.8.1
-      uni-string: 2.0.7
-
-  '@lazy-cjk/zh-table-list@1.0.94(ts-toolbelt@9.6.0)':
-    dependencies:
-      '@lazy-cjk/jp-table-alias': 1.0.50
-      '@lazy-cjk/jp-table-convert': 1.0.55
-      '@lazy-cjk/zh-convert': 1.0.58
-      '@lazy-cjk/zh-table-alias': 1.0.72(ts-toolbelt@9.6.0)
-      '@lazy-cjk/zh-table-greedy': 1.0.97
-      tslib: 2.8.1
-      uni-string: 2.0.7
+      uni-string: 2.0.10
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/zh2num@1.0.2(ts-toolbelt@9.6.0)':
+  '@lazy-cjk/zh-table-list@2.0.3(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@lazy-cjk/jp-table-alias': 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/jp-table-convert': 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-convert': 2.0.1(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-table-alias': 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-table-greedy': 2.0.3(ts-toolbelt@9.6.0)
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
+      tslib: 2.8.1
+      uni-string: 2.0.10
+    transitivePeerDependencies:
+      - ts-toolbelt
+
+  '@lazy-cjk/zh2num@1.0.5(ts-toolbelt@9.6.0)':
     dependencies:
       '@lazy-cjk/japanese': 1.2.39(ts-toolbelt@9.6.0)
-      chinese-parseint2: 2.0.6
+      chinese-parseint2: 2.0.12
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@novel-segment/pretty-diff@1.0.28(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)':
+  '@lazy-num/parse-number-string@1.0.1': {}
+
+  '@novel-segment/pretty-diff@1.0.33(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/zh-convert': 1.0.58
-      '@novel-segment/stringify': 1.0.18(ts-toolbelt@9.6.0)
-      '@novel-segment/types': 1.0.14
-      crlf-normalize: 1.0.20(ts-toolbelt@9.6.0)
-      debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-convert': 2.0.1(ts-toolbelt@9.6.0)
+      '@novel-segment/stringify': 1.0.23(ts-toolbelt@9.6.0)
+      '@novel-segment/types': 1.0.16
+      crlf-normalize: 1.0.26(ts-toolbelt@9.6.0)
+      debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0)
       diff: 9.0.0
-      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - '@types/bluebird'
       - '@types/node'
       - debug
       - ts-toolbelt
 
-  '@novel-segment/stringify@1.0.18(ts-toolbelt@9.6.0)':
+  '@novel-segment/stringify@1.0.23(ts-toolbelt@9.6.0)':
     dependencies:
-      '@novel-segment/types': 1.0.14
-      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      '@novel-segment/types': 1.0.16
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@novel-segment/types@1.0.14': {}
+  '@novel-segment/types@1.0.16': {}
 
-  '@regexp-cjk/regex-pinyin@1.0.14':
+  '@regexp-cjk/regex-pinyin@2.0.0':
+    dependencies:
+      tslib: 2.8.1
+
+  '@regexp-cjk/types@2.0.0':
     dependencies:
       tslib: 2.8.1
 
@@ -603,80 +671,90 @@ snapshots:
 
   '@types/luxon@3.7.5': {}
 
-  '@types/node@20.19.43':
+  '@types/luxon@3.7.6': {}
+
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.21.0
+      undici-types: 8.9.0
 
-  '@types/vscode@1.137.0': {}
+  '@types/vscode@1.150.0': {}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-s390x@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.0.2':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-sunos-x64@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.0.2':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
+    optional: true
+
+  '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
   ansi-styles@3.2.1:
     dependencies:
       color-convert: 1.9.3
 
-  array-hyper-unique@2.1.8:
+  ansi-styles@5.2.0: {}
+
+  array-hyper-unique@2.1.10(ts-toolbelt@9.6.0):
     dependencies:
       deep-eql: 4.0.0
       lodash: 4.18.1
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   big.js@7.0.1: {}
 
@@ -686,7 +764,7 @@ snapshots:
       escape-string-regexp: 1.0.5
       supports-color: 5.5.0
 
-  chinese-parseint2@2.0.6: {}
+  chinese-parseint2@2.0.12: {}
 
   class-proxy@2.0.0: {}
 
@@ -696,24 +774,44 @@ snapshots:
 
   color-name@1.1.3: {}
 
-  crlf-normalize@1.0.20(ts-toolbelt@9.6.0):
+  crlf-normalize@1.0.26(ts-toolbelt@9.6.0):
     dependencies:
-      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
-  debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@20.19.43)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0):
+  dayjs-tz-helper@1.0.8:
+    dependencies:
+      '@lazy-num/parse-number-string': 1.0.1
+
+  dayjs@1.11.23: {}
+
+  debug-color2@1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.12)(debug@4.4.3(supports-color@5.5.0))(ts-toolbelt@9.6.0):
     dependencies:
       '@types/luxon': 3.7.5
       chalk: 2.4.2
       debug: 4.4.3(supports-color@5.5.0)
       env-bool: 2.0.3
       luxon: 3.7.2
-      ts-type: 2.1.10(@types/bluebird@3.5.42)(@types/node@20.19.43)(ts-toolbelt@9.6.0)
+      ts-type: 2.1.10(@types/bluebird@3.5.42)(@types/node@26.6.12)(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - '@types/bluebird'
       - '@types/node'
+      - ts-toolbelt
+
+  debug-color2@3.0.2(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/luxon': 3.7.6
+      ansi-styles: 5.2.0
+      chalk: 2.4.2
+      dayjs: 1.11.23
+      dayjs-tz-helper: 1.0.8
+      env-bool: 2.0.3
+      luxon: 3.7.2
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+      tslib: 2.9.1
+    transitivePeerDependencies:
       - ts-toolbelt
 
   debug@4.4.3(supports-color@5.5.0):
@@ -729,7 +827,7 @@ snapshots:
   deepmerge-plus@4.0.1(ts-toolbelt@9.6.0):
     dependencies:
       is-mergeable-object: 1.1.1
-      ts-type: 3.0.13(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -764,95 +862,114 @@ snapshots:
 
   ms@2.1.3: {}
 
-  normalize-num@1.0.16:
+  normalize-num@1.0.19:
     dependencies:
       deromanize: 1.0.0
-      num-is-roman: 1.1.9
+      num-is-roman: 1.1.15
       tslib: 2.8.1
 
-  num-is-roman@1.1.9: {}
+  num-is-roman@1.1.15: {}
 
   regexp-helper-core@2.0.13: {}
 
-  regexp-helper@1.0.46:
+  regexp-helper-core@3.0.0: {}
+
+  regexp-helper@2.0.1(ts-toolbelt@9.6.0):
     dependencies:
-      regexp-helper-core: 2.0.13
-      regexp-support: 1.0.62
+      regexp-helper-core: 3.0.0
+      regexp-support: 2.0.0(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
 
-  regexp-support@1.0.62:
+  regexp-support@2.0.0(ts-toolbelt@9.6.0):
     dependencies:
-      sort-object-keys2: 3.0.8
+      '@regexp-cjk/types': 2.0.0
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
+      sort-object-keys2: 3.0.10
       tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
 
-  runes2@1.1.4: {}
+  runes2@1.1.10: {}
 
-  sort-object-keys2@3.0.8:
+  sort-object-keys2@3.0.10:
     dependencies:
-      '@lazy-array/util-unique': 1.0.7
+      '@lazy-array/util-unique': 1.0.9
 
   supports-color@5.5.0:
     dependencies:
       has-flag: 3.0.0
 
-  transliteration@2.6.1: {}
+  transliteration@2.7.0: {}
 
   ts-toolbelt@9.6.0: {}
 
-  ts-type@2.1.10(@types/bluebird@3.5.42)(@types/node@20.19.43)(ts-toolbelt@9.6.0):
+  ts-type@2.1.10(@types/bluebird@3.5.42)(@types/node@26.6.12)(ts-toolbelt@9.6.0):
     dependencies:
       '@types/bluebird': 3.5.42
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       ts-toolbelt: 9.6.0
       tslib: 2.8.1
       typedarray-dts: 1.0.0
 
   ts-type@3.0.13(ts-toolbelt@9.6.0):
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
+      ts-toolbelt: 9.6.0
+      tslib: 2.8.1
+      typedarray-dts: 1.0.0
+
+  ts-type@3.0.29(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/node': 26.6.12
       ts-toolbelt: 9.6.0
       tslib: 2.8.1
       typedarray-dts: 1.0.0
 
   tslib@2.8.1: {}
 
+  tslib@2.9.1: {}
+
   type-detect@4.1.0: {}
 
   typedarray-dts@1.0.0: {}
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
-  undici-types@6.21.0: {}
+  undici-types@8.9.0: {}
 
-  uni-string@2.0.7:
+  uni-string@2.0.10:
     dependencies:
       es6-class-prototype: 2.0.0
-      runes2: 1.1.4
+      runes2: 1.1.10
 
   unicode@14.0.0: {}
 
-  zero-width@1.0.29:
+  zero-width@1.0.35:
     dependencies:
       regexp-helper-core: 2.0.13
       tslib: 2.8.1
